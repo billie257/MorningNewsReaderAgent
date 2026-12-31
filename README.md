@@ -16,6 +16,10 @@
 
 [项目目标简述](docs/proposal.txt) · [目标验收表](docs/acceptance.md) · [测试设计与预期结果](docs/test-plan.md)
 
+## 已做的预检
+
+用嘉立创 EDA 专业版 CLI 在已有阅读器 R3 的离线副本上取得两份网表。231 个逻辑引脚按位号和脚号逐一比对，网络名差异为 0。工程只引出一路屏幕片选，这为双片选换屏案例提供了基准。详见 [CLI 预检记录](docs/preflight.md) 和 [脱敏数据](evidence/cli-preflight.json)。
+
 ## 计划中的工作流程
 
 | 环节 | 输入与处理 | 可核验结果 |

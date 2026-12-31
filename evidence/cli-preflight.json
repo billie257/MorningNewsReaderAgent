@@ -1,0 +1,102 @@
+{
+  "scope": "CLI preflight only",
+  "agent_execution": false,
+  "model_called_for_agent_test": false,
+  "local_date": "2026-12-31",
+  "timezone": "Asia/Shanghai",
+  "edition": "JLCEDA Pro",
+  "cli_version": "4.1.148.7025a4ca",
+  "bridge_version": "4.1.148.7025a4ca",
+  "initial_connection": false,
+  "verified_connection_before_open": true,
+  "session_mode": "OFFLINE",
+  "temporary_session_closed": true,
+  "input": {
+    "case": "MorningNews R3",
+    "sheets": 4,
+    "pcbs": 1,
+    "file_count": 8,
+    "unchanged_source": true,
+    "unchanged_copy": true
+  },
+  "netlist_comparison": {
+    "key": [
+      "Designator",
+      "pin number"
+    ],
+    "schematic_refs": 59,
+    "pcb_refs": 59,
+    "pin_keys": 231,
+    "pins_with_net": 198,
+    "pins_without_net": 33,
+    "unique_nonempty_nets": 44,
+    "mismatched_keys": 0,
+    "J3": {
+      "1": "EPD_3V3",
+      "2": "GND",
+      "3": "EPD_MOSI",
+      "4": "EPD_CLK",
+      "5": "EPD_CS_N",
+      "6": "EPD_DC",
+      "7": "EPD_RST_N",
+      "8": "EPD_BUSY_N",
+      "9": "EPD_3V3",
+      "10": "",
+      "11": ""
+    }
+  },
+  "schematic_check": {
+    "drc": 0,
+    "n": 59,
+    "sample": []
+  },
+  "board": {
+    "state": "passed",
+    "fail": 0,
+    "rat": 0,
+    "n": 59
+  },
+  "bom": {
+    "format": "UTF-16LE TSV",
+    "rows": 39,
+    "unique_refs": 55,
+    "quantity": 55,
+    "excluded_refs": [
+      "C101",
+      "C102",
+      "TP1",
+      "TP2"
+    ]
+  },
+  "gerber_archive": {
+    "entries": 18,
+    "crc_ok": true,
+    "empty_members": 0,
+    "copper": [
+      "Gerber_BottomLayer.GBL",
+      "Gerber_InnerLayer1.G1",
+      "Gerber_InnerLayer2.G2",
+      "Gerber_TopLayer.GTL"
+    ],
+    "drill_count": 3,
+    "outline_count": 1
+  },
+  "local_artifacts": {
+    "inspect.net": {
+      "bytes": 195889,
+      "sha256": "34e31d3a422cc1e666d104d47d6bedb95c9e2a0d967ae82ac6ed1b98daabbefa"
+    },
+    "board.net": {
+      "bytes": 135376,
+      "sha256": "476281b02d2778daf6783a90bb547160ec45b824c0a85be4ec5b39ba0fc422c9"
+    },
+    "bom.csv": {
+      "bytes": 6212,
+      "sha256": "ceb240d0748f8bf061f3b11715a9c8348e291c06263d44e0ddd65b6439e4f12b"
+    },
+    "plots.zip": {
+      "bytes": 113010,
+      "sha256": "7463c257044928c4ed02963f8033535a4111725edf30e5643711f61bede4cfca"
+    }
+  }
+}
