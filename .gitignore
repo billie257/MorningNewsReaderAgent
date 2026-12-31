@@ -1,0 +1,24 @@
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.yml
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local tool output
+.venv/
+__pycache__/
+*.py[cod]
+.esphome/
+.pio/
+.platformio/
+build/
+runs/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
