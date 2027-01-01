@@ -1,0 +1,99 @@
+{
+  "name": "MorningNews-R1",
+  "owner_uuid": "111e192fc53e665225f8d2486cb07d33",
+  "creator_uuid": "111e192fc53e665225f8d2486cb07d33",
+  "created_at": "2026-12-30 09:39:53",
+  "updated_at": "2026-12-30 09:39:54",
+  "modifier_uuid": "111e192fc53e665225f8d2486cb07d33",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "5fc70218846a3945": {
+        "uuid": "5fc70218846a3945",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "1218e905912db4f1": {
+        "uuid": "1218e905912db4f1",
+        "name": "Schematic1",
+        "board": "5fc70218846a3945",
+        "source": "",
+        "version": "1798594843552",
+        "updateTime": 1798594843552
+      }
+    },
+    "sheets": {
+      "cf223aa21eec7ab6": {
+        "uuid": "cf223aa21eec7ab6",
+        "title": "01 Type-C",
+        "schematic_uuid": "1218e905912db4f1",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798594838782",
+        "updateTime": 1798594838782
+      },
+      "dcad48f1195c3fa7": {
+        "uuid": "dcad48f1195c3fa7",
+        "title": "02 Battery",
+        "schematic_uuid": "1218e905912db4f1",
+        "zIndex": 1.25,
+        "source": "",
+        "version": "1798594840134",
+        "updateTime": 1798594840134
+      },
+      "029869565da41824": {
+        "uuid": "029869565da41824",
+        "title": "03 Power",
+        "schematic_uuid": "1218e905912db4f1",
+        "zIndex": 1.5,
+        "source": "",
+        "version": "1798594841654",
+        "updateTime": 1798594841654
+      },
+      "3a39e05489adff17": {
+        "uuid": "3a39e05489adff17",
+        "title": "04 MCU and EPD",
+        "schematic_uuid": "1218e905912db4f1",
+        "zIndex": 1.75,
+        "source": "",
+        "version": "1798594843552",
+        "updateTime": 1798594843552
+      }
+    },
+    "pcbs": {
+      "c887c7131b21f5e2": {
+        "uuid": "c887c7131b21f5e2",
+        "title": "PCB1",
+        "board": "5fc70218846a3945",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798595003572",
+        "updateTime": 1798595003572
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "111e192fc53e665225f8d2486cb07d33"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

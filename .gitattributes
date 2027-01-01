@@ -5,6 +5,8 @@
 *.evar -text -diff
 *.png binary
 *.pdf binary
+*.csv -text
+*.zip binary
 *.yaml text eol=lf
 *.net text eol=lf
 *.json text eol=lf
