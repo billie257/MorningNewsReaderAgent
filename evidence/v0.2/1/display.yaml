@@ -1,0 +1,45 @@
+esphome:
+  name: epd-v2
+  min_version: 2026.12.0
+  compile_process_limit: 4
+  on_boot:
+  - priority: -100
+    then:
+    - delay: 1s
+    - component.update: panel
+esp32:
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+psram:
+  mode: octal
+  speed: 80MHz
+spi:
+  clk_pin: GPIO7
+  mosi_pin: GPIO9
+display:
+- platform: waveshare_epaper
+  id: panel
+  model: 7.50inv2
+  cs_pin: GPIO10
+  dc_pin: GPIO11
+  reset_pin: GPIO12
+  busy_pin:
+    number: GPIO13
+    inverted: true
+  update_interval: never
+  lambda: |-
+    it.fill(COLOR_OFF);
+    it.rectangle(0, 0, 800, 480, COLOR_ON);
+    it.filled_rectangle(20, 20, 40, 20, COLOR_ON);
+    it.filled_rectangle(20, 60, 380, 400, COLOR_ON);
+    it.rectangle(20, 60, 380, 400, COLOR_ON);
+    it.filled_rectangle(400, 60, 380, 400, COLOR_OFF);
+    it.rectangle(400, 60, 380, 400, COLOR_ON);
+power_supply:
+- id: epd_enable
+  pin: GPIO14
+  enable_on_boot: true
+  setup_priority: 1200
+  enable_time: 30ms

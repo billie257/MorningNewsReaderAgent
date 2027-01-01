@@ -1,0 +1,9 @@
+{
+  "name": "Waveshare 7.5inch e-Paper HAT V2 + Driver HAT Rev2.3",
+  "source": "https://docs.waveshare.net/7.5inch_e-Paper_HAT/",
+  "spec": "本样例沿用 R3 已确认的黑白屏线束约定。四线 SPI，单个低有效片选 CS，DIN、CLK、DC、RST、BUSY。PWR 按本例设计允许与受控 VCC 同步。仅核对连接，不证明实物点亮。",
+  "selects": [
+    "CS"
+  ],
+  "power": "shared"
+}

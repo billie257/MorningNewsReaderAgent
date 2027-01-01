@@ -1,0 +1,24 @@
+{
+  "mcu": "U1",
+  "connector": "J3",
+  "sheet": "04 MCU and EPD",
+  "pins": {
+    "1": "VCC",
+    "2": "GND",
+    "3": "DIN",
+    "4": "SCLK",
+    "5": "CS",
+    "6": "DC",
+    "7": "RST",
+    "8": "BUSY",
+    "9": "PWR"
+  },
+  "protected_gpio_nets": {
+    "19": "USB_DM",
+    "20": "USB_DP",
+    "4": "WAKE_N",
+    "0": "BOOT_N"
+  },
+  "supply_net": "EPD_3V3",
+  "ground_net": "GND"
+}

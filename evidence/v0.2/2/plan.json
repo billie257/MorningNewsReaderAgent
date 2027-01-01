@@ -1,0 +1,16 @@
+{
+  "request_id": "9bee224fbe5d713f8aea74afc80185f29607c24184fd8c766f3a22c6efb87d5a",
+  "action": "color",
+  "locks": [
+    "board",
+    "mounting_holes",
+    "antenna",
+    "usb",
+    "buttons",
+    "battery",
+    "library"
+  ],
+  "quantity": 1,
+  "reason": "选用同分辨率的 H 款四色模块。保留 USB、按键、板框和安装孔，在副本上断开 J3.9 与电源的旧支路，改由空闲 GPIO21 控制，复验引脚和走线。",
+  "unresolved": []
+}

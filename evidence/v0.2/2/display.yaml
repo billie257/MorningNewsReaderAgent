@@ -1,0 +1,56 @@
+esphome:
+  name: epd-h
+  min_version: 2026.12.0
+  compile_process_limit: 4
+  on_boot:
+  - priority: -100
+    then:
+    - delay: 1s
+    - component.update: panel
+esp32:
+  variant: esp32s3
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+psram:
+  mode: octal
+  speed: 80MHz
+spi:
+  clk_pin: GPIO7
+  mosi_pin: GPIO9
+display:
+- platform: epaper_spi
+  id: panel
+  model: Waveshare-7.5in-H
+  cs_pin: GPIO10
+  dc_pin: GPIO11
+  reset_pin: GPIO12
+  busy_pin:
+    number: GPIO13
+    inverted: true
+  update_interval: never
+  data_rate: 4MHz
+  spi_mode: MODE0
+  lambda: |-
+    it.fill(Color::WHITE);
+    it.rectangle(0, 0, 800, 480, Color::BLACK);
+    it.filled_rectangle(20, 20, 40, 20, Color::BLACK);
+    it.filled_rectangle(20, 60, 190, 400, Color::BLACK);
+    it.rectangle(20, 60, 190, 400, Color::BLACK);
+    it.filled_rectangle(210, 60, 190, 400, Color::WHITE);
+    it.rectangle(210, 60, 190, 400, Color::BLACK);
+    it.filled_rectangle(400, 60, 190, 400, Color(255, 255, 0));
+    it.rectangle(400, 60, 190, 400, Color::BLACK);
+    it.filled_rectangle(590, 60, 190, 400, Color(255, 0, 0));
+    it.rectangle(590, 60, 190, 400, Color::BLACK);
+power_supply:
+- id: epd_enable
+  pin: GPIO14
+  enable_on_boot: true
+  setup_priority: 1200
+  enable_time: 30ms
+- id: epd_pwr
+  pin: GPIO21
+  enable_on_boot: true
+  setup_priority: 1100
+  enable_time: 30ms

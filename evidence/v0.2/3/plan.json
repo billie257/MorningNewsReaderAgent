@@ -1,0 +1,16 @@
+{
+  "request_id": "70958140d680ba41411ef344761005084743be825a3836cef865fef4e4a681b1",
+  "action": "cost",
+  "locks": [
+    "board",
+    "mounting_holes",
+    "antenna",
+    "usb",
+    "buttons",
+    "battery",
+    "library"
+  ],
+  "quantity": 9,
+  "reason": "锁定电路、板框、工艺和料号，按九块合并相同物料，对比满足起订量的基准采购与额外备料的阶梯总价。缺价缺货单列，禁止将局部差额解释为整机降本。",
+  "unresolved": []
+}

@@ -1,12 +1,22 @@
 # MorningNewsReaderAgent
 
-**彩色电子纸阅读器的硬件构建与一致性审查 Agent**　·　#嘉立创EDA AI生态热身赛
+**许愿式硬件开发 Agent**　·　#嘉立创EDA AI生态热身赛
 
-把固件中的一行 `cs_pin: GPIO10` 改成 `GPIO8`，编译仍然成功，PCB 也没有飞线。接上显示屏能工作吗？
+在桌面 AI 助手里分三次提出需求。每一次都能打开工程检查结果，下一次沿用上版继续修改。晨报阅读器是第一个支持的产品。
 
-本项目从两份嘉立创 EDA 网表追踪到 **U1.18（GPIO10）→ EPD_CS_N → J3.5**，再对照固件第 25 行定位错配。换成双片选彩屏时，同一套工具会检查物理接口能否满足新模块的要求。
+[下载独立 Skill](https://github.com/billie257/MorningNewsReaderAgent/raw/refs/heads/main/packages/morning-news-reader-agent.zip) · [三次许愿教程](docs/wishes.md) · [原生运行记录](evidence/v0.2/) · [验收表](docs/acceptance.md) · [立项目标](docs/proposal.txt)
 
-[下载独立 Skill](https://github.com/billie257/MorningNewsReaderAgent/raw/refs/heads/main/packages/morning-news-reader-agent.zip) · [打开三版工程与图纸](designs/) · [查看运行证据](evidence/v0.1/) · [验收表](docs/acceptance.md) · [立项目标](docs/proposal.txt)
+## 试着许三个愿
+
+| 在同一对话逐条发送 | 打开结果核对 |
+| --- | --- |
+| 帮我设计一台 ESP32-S3 桌面晨报阅读器，7.5 英寸电子纸，电池、Type-C 充电、Wi-Fi 和蓝牙。 | 用已验证的 R3 布局创建可编辑的黑白 V2 工程。查 59 个位号、屏幕供电和测试固件。 |
+| 换为 7.5 英寸彩色屏，保留 USB、按键、板框和安装孔。 | [第 4 页](designs/R4/previews/page4.png)和[主板](designs/R4/previews/board.png)的 J3.9 改为 GPIO21 独立控制，复核供电、双网表和四色驱动。 |
+| 保留功能和型号，帮我降低采购成本，按 9 块主板比较。 | 核对工程未改，比较同料号采购总价。按随附报价只计算有价有货项，缺项另列。 |
+
+先告诉助手“使用 morning-news-reader-agent 和当前模型，逐次保存结果。前两愿调用本机嘉立创 EDA，编译并导出复核资料，后续沿用上一次成功的输出。” 要求本机有兼容的客户端和编译环境。想先离线试用可以省略原生操作，离线模式用已同步的 R4 板复现。
+
+该版本面向指定阅读器家族。复用现有库件与参考板，支持指定单片选 H 款四色模块。未覆盖任意新产品自动布板、整机联网应用、实物点亮或生产签核。
 
 ## 先看工程怎样演进
 
@@ -15,10 +25,13 @@
 | [R1](designs/R1/MorningNews/) | 初定 USB-C、电池、ESP32-S3 和屏幕接口。含早期自绘图元，仅存档，禁止生产 | [四页原理图和 PCB](designs/R1/previews/) |
 | [R2](designs/R2/MorningNews-R2/) | 以实际库件重建，逐位号追踪符号和封装，调整连接器与布线 | [五页 PDF](designs/R2/previews/MorningNews-R2.pdf) · [59 个位号](designs/R2/review/library.csv) |
 | [R3](designs/R3/MorningNews-R3/) | 按 17 个功能区整理图纸，异网交叉点从 32 降至 10，锁定多层天线禁布区 | [五页 PDF](designs/R3/previews/MorningNews-R3.pdf) · [PCB](designs/R3/previews/pcb.png) · [差异统计](designs/R3/review/changes.json) |
+| [R4](designs/R4/) | 从黑白版增量改到四色，J3.9 脱离旧电源，新增 3 段顶层线 | [完整工程](designs/R4/Reader-Color/) · [同步回执](designs/R4/review/sync.json) · [引脚清单](designs/R4/review/library.csv) |
 
-![R3 主板原生 PCB 预览](designs/R3/previews/pcb.png)
+![R4 四色主板原生 PCB 预览](designs/R4/previews/board.png)
 
-这三版是立项前的阅读器设计，公开归档便于对照。**R3 是原屏单片选基线**。案例 C 和 D 用它评估换彩屏的可行性，尚无彩屏实物点亮结论。完整工程要连同 `sch/`、`pcb/` 和配置文件一起下载。请先读[工程风险和首件复核项](designs/README.md#仍需验证的事项)。
+R1 至 R3 是立项前设计。**R3 的 J3.9 仍接电源，禁止直接并入 GPIO21。** R4 在立项后由 Agent 改版。完整工程要连同 `sch/`、`pcb/` 和配置文件一起下载。请先读[工程风险和首件复核项](designs/README.md#仍需验证的事项)及[天线复核说明](docs/rf.md)。
+
+下面是保留的 [0.1 四组审查案例](evidence/v0.1/)。例如把固件中的 `cs_pin: GPIO10` 改成 `GPIO8`，编译仍然成功，工具会用 **U1.18（GPIO10）→ EPD_CS_N → J3.5** 定位错配。案例 C 和 D 检查 R3，不能代替 R4 测试。
 
 ## 用自己的模型
 

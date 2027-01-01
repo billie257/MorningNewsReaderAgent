@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "imported": true,
+  "changes": [
+    "J3.9",
+    "U1.23"
+  ],
+  "removed": 5,
+  "top": 3,
+  "pours": 1,
+  "saved": true,
+  "drc": "passed",
+  "errors": 0,
+  "ratlines": 0,
+  "issues": [],
+  "bridge_version": "4.1.148.7025a4ca",
+  "session_closed": true
+}

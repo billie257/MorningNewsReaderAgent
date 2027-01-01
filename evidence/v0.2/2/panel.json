@@ -1,0 +1,9 @@
+{
+  "name": "Waveshare 7.5inch e-Paper HAT (H) · 31123 · 800×480",
+  "source": "https://docs.waveshare.net/7.5inch_e-Paper_HAT_H/User-Guide-ESP32/",
+  "spec": "配驱动板，黑白黄红四色，3.3 V 供电及逻辑电平，四线 SPI 模式 0。单路低有效 CS，DIN、CLK、DC、RST、低有效 BUSY。按本次设计约束，PWR 必须单独接 GPIO 高电平使能，VCC 由主板 EPD_EN 控制。原厂 ESP32 示例的 IO33 可重映射。独立控制是本次设计选择。",
+  "selects": [
+    "CS"
+  ],
+  "power": "independent"
+}

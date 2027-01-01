@@ -1,0 +1,40 @@
+﻿sku,refs,required,status,moq,multiple,stock,base_qty,base_unit,baseline,order,unit,optimized,extra_units,savings,currency,observed_on,source
+C107366,C104,9,priced,20,20,5360,20,0.0226,0.4520,20,0.0226,0.4520,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C107366.html?whichImg=0
+C107367,C112 C114,18,priced,50,50,16250,50,0.0206,1.0300,50,0.0206,1.0300,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C107367.html
+C108079,C103 C105 C115,27,priced,100,100,116300,100,0.0045,0.4500,100,0.0045,0.4500,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C108079.html
+C113807,C3,9,priced,50,50,7200,50,0.0212,1.0600,50,0.0212,1.0600,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C113807.html
+C131339,J2,9,priced,10,10,261140,10,0.0363,0.3630,10,0.0363,0.3630,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C131339.html
+C131941,U4 U8,18,priced,5,5,8725,20,0.3443,6.8860,20,0.3443,6.8860,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C131941.html
+C132554,U5,9,unavailable,1,1,0,,,,,piece,,,,USD,2027-01-01,https://www.lcsc.com/product-image/C132554.html
+C138714,U7,9,priced,5,5,150850,10,0.0901,0.9010,10,0.0901,0.9010,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C138714.html
+C17024,C2,9,priced,20,20,1670500,20,0.0141,0.2820,20,0.0141,0.2820,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C17024.html
+C1746,C106,9,priced,10,10,5290,10,0.0423,0.4230,10,0.0423,0.4230,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C1746.html
+C18221164,L101,9,priced,1,1,2965,9,5.5125,49.6125,10,4.7607,47.6070,1,2.0055,USD,2027-01-01,https://www.lcsc.com/product-image/C18221164.html
+C187601,F101,9,priced,10,10,9130,10,0.0835,0.8350,10,0.0835,0.8350,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C187601.html
+C2167669,C107 C108 C109 C111,36,priced,5,5,420,40,0.1737,6.9480,50,0.1354,6.7700,10,0.1780,USD,2027-01-01,https://www.lcsc.com/product-image/C2167669.html
+C22843,R106,9,priced,100,100,1237300,100,0.0017,0.1700,100,0.0017,0.1700,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C22843.html
+C2286,D102,9,priced,100,100,5850400,100,0.0078,0.7800,100,0.0078,0.7800,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C2286.html
+C22935,R110,9,priced,100,100,1977500,100,0.0016,0.1600,100,0.0016,0.1600,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C22935.html
+C22975,R105,9,priced,100,100,3319700,100,0.0016,0.1600,100,0.0016,0.1600,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C22975.html
+C23098,R107,9,missing,,,,,,,,piece,,,,USD,2027-01-01,
+C231329,SW1 SW2 SW3,27,priced,5,5,31710,30,0.1627,4.8810,30,0.1627,4.8810,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C231329.html
+C23162,R104 R108,18,priced,100,100,5892800,100,0.0014,0.1400,100,0.0014,0.1400,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C23162.html
+C23345,R101 R102,18,priced,100,100,545500,100,0.0014,0.1400,100,0.0014,0.1400,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C23345.html
+C246015,R103,9,priced,100,100,14200,100,0.0019,0.1900,100,0.0019,0.1900,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C246015.html
+C25803,R113 R114 R115,27,priced,100,100,5091900,100,0.0015,0.1500,100,0.0015,0.1500,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C25803.html
+C25804,R1 R2 R3,27,priced,100,100,5863700,100,0.0014,0.1400,100,0.0014,0.1400,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C25804.html
+C25819,R109,9,priced,100,100,1660200,100,0.0015,0.1500,100,0.0015,0.1500,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C25819.html
+C2845237,U3,9,priced,1,1,18190,9,0.9689,8.7201,10,0.8184,8.1840,1,0.5361,USD,2027-01-01,https://www.lcsc.com/product-image/C2845237.html
+C2913202,U1,9,unavailable,1,1,0,,,,,piece,,,,USD,2027-01-01,https://www.lcsc.com/product-image/C2913202.html
+C2988369,J1,9,priced,5,5,209160,10,0.0801,0.8010,10,0.0801,0.8010,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C2988369.html
+C302049,C113,9,missing,,,,,,,,piece,,,,USD,2027-01-01,
+C326721,R112,9,priced,10,10,4830,10,0.0416,0.4160,10,0.0416,0.4160,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C326721.html?whichImg=0
+C3712135,D101,9,priced,5,5,4155,10,0.1572,1.5720,10,0.1572,1.5720,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C3712135.html?whichImg=0
+C492401,SW101,9,priced,50,50,671900,50,0.0171,0.8550,50,0.0171,0.8550,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C492401.html
+C495259,J3,9,priced,1,1,14031,9,0.3911,3.5199,10,0.3086,3.0860,1,0.4339,USD,2027-01-01,https://www.lcsc.com/product-image/C495259.html
+C519438,C1,9,unavailable,100,100,0,,,,,piece,,,,USD,2027-01-01,https://www.lcsc.com/product-image/C519438.html
+C54313,U2,9,priced,1,1,3307,9,2.1313,19.1817,10,1.8569,18.5690,1,0.6127,USD,2027-01-01,https://www.lcsc.com/product-image/C54313.html
+C705768,R116 R117,18,priced,20,20,43140,20,0.03,0.60,20,0.03,0.60,0,0.00,USD,2027-01-01,https://www.lcsc.com/product-image/C705768.html?whichImg=0
+C861454,R111,9,missing,,,,,,,,piece,,,,USD,2027-01-01,
+C94917,U6,9,priced,5,5,13705,10,0.3478,3.4780,10,0.3478,3.4780,0,0.0000,USD,2027-01-01,https://www.lcsc.com/product-image/C94917.html
+C96453,C110,9,missing,,,,,,,,piece,,,,USD,2027-01-01,

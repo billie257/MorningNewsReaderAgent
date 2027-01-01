@@ -1,0 +1,1106 @@
+{
+  "status": "REVIEW",
+  "projection_clear": true,
+  "source_zip_sha256": "3db58b83fb5024a4a2b6934ff65bcefa148e07d50c239c8770dc1cb5d9813254",
+  "source_size": 112946,
+  "export": "G04 EasyEDA Pro v4.1.148, 2027-01-01 20:57:17*",
+  "board_mil": [
+    0,
+    0,
+    3600,
+    2500
+  ],
+  "closed_boxes_mil_xyxy": {
+    "U1_projection": [
+      2145,
+      2209,
+      2855,
+      2500
+    ],
+    "all_layer_keepout": [
+      1540,
+      2200,
+      3460,
+      2500
+    ],
+    "left": [
+      1540,
+      2200,
+      2145,
+      2500
+    ],
+    "right": [
+      2855,
+      2200,
+      3460,
+      2500
+    ],
+    "lower_margin": [
+      2145,
+      2200,
+      2855,
+      2209
+    ]
+  },
+  "drill_counts": {
+    "Drill_PTH_Through.DRL": 98,
+    "Drill_NPTH_Through.DRL": 6,
+    "Drill_PTH_Through_Via.DRL": 89,
+    "physical": 104
+  },
+  "summary": {
+    "U1_projection": {
+      "raw_intersections": 0,
+      "intersections_excluding_exact_npth": 0,
+      "min_gap_excluding_exact_npth_mm": 0.254,
+      "drills": []
+    },
+    "all_layer_keepout": {
+      "raw_intersections": 4,
+      "intersections_excluding_exact_npth": 0,
+      "min_gap_excluding_exact_npth_mm": 0.0254,
+      "drills": [
+        {
+          "file": "Drill_NPTH_Through.DRL",
+          "line": 21,
+          "tool": "T02",
+          "diameter_mm": 3.19999,
+          "start_mm": [
+            87.757,
+            59.817
+          ],
+          "end_mm": [
+            87.757,
+            59.817
+          ],
+          "npth": true
+        }
+      ]
+    },
+    "left": {
+      "raw_intersections": 0,
+      "intersections_excluding_exact_npth": 0,
+      "min_gap_excluding_exact_npth_mm": 0.0254,
+      "drills": []
+    },
+    "right": {
+      "raw_intersections": 4,
+      "intersections_excluding_exact_npth": 0,
+      "min_gap_excluding_exact_npth_mm": 0.0254,
+      "drills": [
+        {
+          "file": "Drill_NPTH_Through.DRL",
+          "line": 21,
+          "tool": "T02",
+          "diameter_mm": 3.19999,
+          "start_mm": [
+            87.757,
+            59.817
+          ],
+          "end_mm": [
+            87.757,
+            59.817
+          ],
+          "npth": true
+        }
+      ]
+    },
+    "lower_margin": {
+      "raw_intersections": 0,
+      "intersections_excluding_exact_npth": 0,
+      "min_gap_excluding_exact_npth_mm": 0.0254,
+      "drills": []
+    }
+  },
+  "layers": {
+    "Gerber_TopLayer.GTL": {
+      "sha256": "17e1310621577d2e11eea037cff8a8c30e15d6cc7f7c3b2c00a315c5d15deb33",
+      "objects": {
+        "flash": 332,
+        "line": 330
+      },
+      "max_arc_radial_allowance_mm": 0,
+      "zones": {
+        "U1_projection": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.74159,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.74159,
+            "gap_mil": 29.196456693,
+            "edge_mm": [
+              54.483,
+              55.36701
+            ],
+            "zone_mm": [
+              54.483,
+              56.1086
+            ],
+            "edge_to_nearest_drill_mm": 1.558827922,
+            "source": {
+              "section": "Pad",
+              "line": 237,
+              "aperture": "D34",
+              "shape": "R",
+              "size_mm": [
+                1.5,
+                0.9
+              ],
+              "kind": "flash",
+              "center_mm": [
+                54.74995,
+                54.91701
+              ]
+            }
+          }
+        },
+        "all_layer_keepout": {
+          "raw_intersections": 1,
+          "details": [
+            {
+              "section": "Pad",
+              "line": 76,
+              "aperture": "D10",
+              "shape": "C",
+              "size_mm": [
+                3.19999
+              ],
+              "kind": "flash",
+              "center_mm": [
+                87.757,
+                59.817
+              ],
+              "exact_npth": [
+                {
+                  "file": "Drill_NPTH_Through.DRL",
+                  "line": 21,
+                  "tool": "T02",
+                  "diameter_mm": 3.19999,
+                  "start_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "end_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "npth": true
+                }
+              ]
+            }
+          ],
+          "raw_gap_mm": 0,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.157935,
+            "gap_mil": 6.217913386,
+            "edge_mm": [
+              48.206,
+              55.722065
+            ],
+            "zone_mm": [
+              48.206,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 0.738213693,
+            "source": {
+              "section": "Pad",
+              "line": 81,
+              "aperture": "D12",
+              "shape": "R",
+              "size_mm": [
+                1.41,
+                1.35001
+              ],
+              "kind": "flash",
+              "center_mm": [
+                48.911,
+                55.04706
+              ]
+            }
+          }
+        },
+        "left": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.157935,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.157935,
+            "gap_mil": 6.217913386,
+            "edge_mm": [
+              48.206,
+              55.722065
+            ],
+            "zone_mm": [
+              48.206,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 0.738213693,
+            "source": {
+              "section": "Pad",
+              "line": 81,
+              "aperture": "D12",
+              "shape": "R",
+              "size_mm": [
+                1.41,
+                1.35001
+              ],
+              "kind": "flash",
+              "center_mm": [
+                48.911,
+                55.04706
+              ]
+            }
+          }
+        },
+        "right": {
+          "raw_intersections": 1,
+          "details": [
+            {
+              "section": "Pad",
+              "line": 76,
+              "aperture": "D10",
+              "shape": "C",
+              "size_mm": [
+                3.19999
+              ],
+              "kind": "flash",
+              "center_mm": [
+                87.757,
+                59.817
+              ],
+              "exact_npth": [
+                {
+                  "file": "Drill_NPTH_Through.DRL",
+                  "line": 21,
+                  "tool": "T02",
+                  "diameter_mm": 3.19999,
+                  "start_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "end_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "npth": true
+                }
+              ]
+            }
+          ],
+          "raw_gap_mm": 0,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.51299,
+            "gap_mil": 20.196456693,
+            "edge_mm": [
+              72.517,
+              55.36701
+            ],
+            "zone_mm": [
+              72.517,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 1.558827922,
+            "source": {
+              "section": "Pad",
+              "line": 278,
+              "aperture": "D34",
+              "shape": "R",
+              "size_mm": [
+                1.5,
+                0.9
+              ],
+              "kind": "flash",
+              "center_mm": [
+                72.25005,
+                54.91701
+              ]
+            }
+          }
+        },
+        "lower_margin": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.51299,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.51299,
+            "gap_mil": 20.196456693,
+            "edge_mm": [
+              54.483,
+              55.36701
+            ],
+            "zone_mm": [
+              54.483,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 1.558827922,
+            "source": {
+              "section": "Pad",
+              "line": 237,
+              "aperture": "D34",
+              "shape": "R",
+              "size_mm": [
+                1.5,
+                0.9
+              ],
+              "kind": "flash",
+              "center_mm": [
+                54.74995,
+                54.91701
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Gerber_InnerLayer1.G1": {
+      "sha256": "156aa4acc539d5f9bb18c0c5e548211d6d2559547c6812a7267b85ef2b60604e",
+      "objects": {
+        "region": 1,
+        "line": 140,
+        "arc": 110,
+        "flash": 102
+      },
+      "max_arc_radial_allowance_mm": 9.719e-06,
+      "zones": {
+        "U1_projection": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.254,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.254,
+            "gap_mil": 10.0,
+            "edge_mm": [
+              54.483,
+              55.8546
+            ],
+            "zone_mm": [
+              54.483,
+              56.1086
+            ],
+            "edge_to_nearest_drill_mm": 1.746251102,
+            "source": {
+              "section": "Copper",
+              "line": 1619,
+              "aperture": "D10",
+              "shape": "C",
+              "size_mm": [
+                0.1524
+              ],
+              "start_mm": [
+                0.6858,
+                55.7784
+              ],
+              "end_mm": [
+                90.7542,
+                55.7784
+              ],
+              "kind": "line"
+            }
+          }
+        },
+        "all_layer_keepout": {
+          "raw_intersections": 1,
+          "details": [
+            {
+              "section": "Pad",
+              "line": 1838,
+              "aperture": "D12",
+              "shape": "C",
+              "size_mm": [
+                3.19999
+              ],
+              "kind": "flash",
+              "center_mm": [
+                87.757,
+                59.817
+              ],
+              "exact_npth": [
+                {
+                  "file": "Drill_NPTH_Through.DRL",
+                  "line": 21,
+                  "tool": "T02",
+                  "diameter_mm": 3.19999,
+                  "start_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "end_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "npth": true
+                }
+              ]
+            }
+          ],
+          "raw_gap_mm": 0,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.0254,
+            "gap_mil": 1.0,
+            "edge_mm": [
+              39.116,
+              55.8546
+            ],
+            "zone_mm": [
+              39.116,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 1.315755155,
+            "source": {
+              "section": "Copper",
+              "line": 1619,
+              "aperture": "D10",
+              "shape": "C",
+              "size_mm": [
+                0.1524
+              ],
+              "start_mm": [
+                0.6858,
+                55.7784
+              ],
+              "end_mm": [
+                90.7542,
+                55.7784
+              ],
+              "kind": "line"
+            }
+          }
+        },
+        "left": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.0254,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.0254,
+            "gap_mil": 1.0,
+            "edge_mm": [
+              39.116,
+              55.8546
+            ],
+            "zone_mm": [
+              39.116,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 1.315755155,
+            "source": {
+              "section": "Copper",
+              "line": 1619,
+              "aperture": "D10",
+              "shape": "C",
+              "size_mm": [
+                0.1524
+              ],
+              "start_mm": [
+                0.6858,
+                55.7784
+              ],
+              "end_mm": [
+                90.7542,
+                55.7784
+              ],
+              "kind": "line"
+            }
+          }
+        },
+        "right": {
+          "raw_intersections": 1,
+          "details": [
+            {
+              "section": "Pad",
+              "line": 1838,
+              "aperture": "D12",
+              "shape": "C",
+              "size_mm": [
+                3.19999
+              ],
+              "kind": "flash",
+              "center_mm": [
+                87.757,
+                59.817
+              ],
+              "exact_npth": [
+                {
+                  "file": "Drill_NPTH_Through.DRL",
+                  "line": 21,
+                  "tool": "T02",
+                  "diameter_mm": 3.19999,
+                  "start_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "end_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "npth": true
+                }
+              ]
+            }
+          ],
+          "raw_gap_mm": 0,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.0254,
+            "gap_mil": 1.0,
+            "edge_mm": [
+              72.517,
+              55.8546
+            ],
+            "zone_mm": [
+              72.517,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 1.746251102,
+            "source": {
+              "section": "Copper",
+              "line": 1619,
+              "aperture": "D10",
+              "shape": "C",
+              "size_mm": [
+                0.1524
+              ],
+              "start_mm": [
+                0.6858,
+                55.7784
+              ],
+              "end_mm": [
+                90.7542,
+                55.7784
+              ],
+              "kind": "line"
+            }
+          }
+        },
+        "lower_margin": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.0254,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.0254,
+            "gap_mil": 1.0,
+            "edge_mm": [
+              54.483,
+              55.8546
+            ],
+            "zone_mm": [
+              54.483,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 1.746251102,
+            "source": {
+              "section": "Copper",
+              "line": 1619,
+              "aperture": "D10",
+              "shape": "C",
+              "size_mm": [
+                0.1524
+              ],
+              "start_mm": [
+                0.6858,
+                55.7784
+              ],
+              "end_mm": [
+                90.7542,
+                55.7784
+              ],
+              "kind": "line"
+            }
+          }
+        }
+      }
+    },
+    "Gerber_InnerLayer2.G2": {
+      "sha256": "ecaa0c2d37560e4891372ed11aff311fd5b3402f175bb0e52198640c7fd79036",
+      "objects": {
+        "flash": 102,
+        "line": 28
+      },
+      "max_arc_radial_allowance_mm": 0,
+      "zones": {
+        "U1_projection": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.93759,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.93759,
+            "gap_mil": 36.912992126,
+            "edge_mm": [
+              56.134,
+              55.17101
+            ],
+            "zone_mm": [
+              56.134,
+              56.1086
+            ],
+            "edge_to_nearest_drill_mm": 0.1016,
+            "source": {
+              "section": "Via",
+              "line": 124,
+              "aperture": "D17",
+              "shape": "C",
+              "size_mm": [
+                0.508
+              ],
+              "kind": "flash",
+              "center_mm": [
+                56.134,
+                54.91701
+              ]
+            }
+          }
+        },
+        "all_layer_keepout": {
+          "raw_intersections": 1,
+          "details": [
+            {
+              "section": "Pad",
+              "line": 35,
+              "aperture": "D10",
+              "shape": "C",
+              "size_mm": [
+                3.19999
+              ],
+              "kind": "flash",
+              "center_mm": [
+                87.757,
+                59.817
+              ],
+              "exact_npth": [
+                {
+                  "file": "Drill_NPTH_Through.DRL",
+                  "line": 21,
+                  "tool": "T02",
+                  "diameter_mm": 3.19999,
+                  "start_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "end_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "npth": true
+                }
+              ]
+            }
+          ],
+          "raw_gap_mm": 0,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.57894,
+            "gap_mil": 22.792913386,
+            "edge_mm": [
+              52.12588,
+              55.30106
+            ],
+            "zone_mm": [
+              52.12588,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 0.1016,
+            "source": {
+              "section": "Via",
+              "line": 122,
+              "aperture": "D17",
+              "shape": "C",
+              "size_mm": [
+                0.508
+              ],
+              "kind": "flash",
+              "center_mm": [
+                52.12588,
+                55.04706
+              ]
+            }
+          }
+        },
+        "left": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.57894,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.57894,
+            "gap_mil": 22.792913386,
+            "edge_mm": [
+              52.12588,
+              55.30106
+            ],
+            "zone_mm": [
+              52.12588,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 0.1016,
+            "source": {
+              "section": "Via",
+              "line": 122,
+              "aperture": "D17",
+              "shape": "C",
+              "size_mm": [
+                0.508
+              ],
+              "kind": "flash",
+              "center_mm": [
+                52.12588,
+                55.04706
+              ]
+            }
+          }
+        },
+        "right": {
+          "raw_intersections": 1,
+          "details": [
+            {
+              "section": "Pad",
+              "line": 35,
+              "aperture": "D10",
+              "shape": "C",
+              "size_mm": [
+                3.19999
+              ],
+              "kind": "flash",
+              "center_mm": [
+                87.757,
+                59.817
+              ],
+              "exact_npth": [
+                {
+                  "file": "Drill_NPTH_Through.DRL",
+                  "line": 21,
+                  "tool": "T02",
+                  "diameter_mm": 3.19999,
+                  "start_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "end_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "npth": true
+                }
+              ]
+            }
+          ],
+          "raw_gap_mm": 0,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 1.657321726,
+            "gap_mil": 65.248886849,
+            "edge_mm": [
+              71.085405239,
+              55.044983986
+            ],
+            "zone_mm": [
+              72.517,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 0.1016,
+            "source": {
+              "section": "Via",
+              "line": 125,
+              "aperture": "D17",
+              "shape": "C",
+              "size_mm": [
+                0.508
+              ],
+              "kind": "flash",
+              "center_mm": [
+                70.866,
+                54.91701
+              ]
+            }
+          }
+        },
+        "lower_margin": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.70899,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.70899,
+            "gap_mil": 27.912992126,
+            "edge_mm": [
+              56.134,
+              55.17101
+            ],
+            "zone_mm": [
+              56.134,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 0.1016,
+            "source": {
+              "section": "Via",
+              "line": 124,
+              "aperture": "D17",
+              "shape": "C",
+              "size_mm": [
+                0.508
+              ],
+              "kind": "flash",
+              "center_mm": [
+                56.134,
+                54.91701
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Gerber_BottomLayer.GBL": {
+      "sha256": "2caa7f42e9022c047fec29999f0a28df917f13ec96b7ec1c9fc606e866473df5",
+      "objects": {
+        "flash": 102,
+        "line": 40
+      },
+      "max_arc_radial_allowance_mm": 0,
+      "zones": {
+        "U1_projection": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.93759,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.93759,
+            "gap_mil": 36.912992126,
+            "edge_mm": [
+              56.134,
+              55.17101
+            ],
+            "zone_mm": [
+              56.134,
+              56.1086
+            ],
+            "edge_to_nearest_drill_mm": 0.1016,
+            "source": {
+              "section": "Via",
+              "line": 121,
+              "aperture": "D16",
+              "shape": "C",
+              "size_mm": [
+                0.508
+              ],
+              "kind": "flash",
+              "center_mm": [
+                56.134,
+                54.91701
+              ]
+            }
+          }
+        },
+        "all_layer_keepout": {
+          "raw_intersections": 1,
+          "details": [
+            {
+              "section": "Pad",
+              "line": 32,
+              "aperture": "D10",
+              "shape": "C",
+              "size_mm": [
+                3.19999
+              ],
+              "kind": "flash",
+              "center_mm": [
+                87.757,
+                59.817
+              ],
+              "exact_npth": [
+                {
+                  "file": "Drill_NPTH_Through.DRL",
+                  "line": 21,
+                  "tool": "T02",
+                  "diameter_mm": 3.19999,
+                  "start_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "end_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "npth": true
+                }
+              ]
+            }
+          ],
+          "raw_gap_mm": 0,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.57894,
+            "gap_mil": 22.792913386,
+            "edge_mm": [
+              52.12588,
+              55.30106
+            ],
+            "zone_mm": [
+              52.12588,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 0.1016,
+            "source": {
+              "section": "Via",
+              "line": 119,
+              "aperture": "D16",
+              "shape": "C",
+              "size_mm": [
+                0.508
+              ],
+              "kind": "flash",
+              "center_mm": [
+                52.12588,
+                55.04706
+              ]
+            }
+          }
+        },
+        "left": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.57894,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.57894,
+            "gap_mil": 22.792913386,
+            "edge_mm": [
+              52.12588,
+              55.30106
+            ],
+            "zone_mm": [
+              52.12588,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 0.1016,
+            "source": {
+              "section": "Via",
+              "line": 119,
+              "aperture": "D16",
+              "shape": "C",
+              "size_mm": [
+                0.508
+              ],
+              "kind": "flash",
+              "center_mm": [
+                52.12588,
+                55.04706
+              ]
+            }
+          }
+        },
+        "right": {
+          "raw_intersections": 1,
+          "details": [
+            {
+              "section": "Pad",
+              "line": 32,
+              "aperture": "D10",
+              "shape": "C",
+              "size_mm": [
+                3.19999
+              ],
+              "kind": "flash",
+              "center_mm": [
+                87.757,
+                59.817
+              ],
+              "exact_npth": [
+                {
+                  "file": "Drill_NPTH_Through.DRL",
+                  "line": 21,
+                  "tool": "T02",
+                  "diameter_mm": 3.19999,
+                  "start_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "end_mm": [
+                    87.757,
+                    59.817
+                  ],
+                  "npth": true
+                }
+              ]
+            }
+          ],
+          "raw_gap_mm": 0,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 1.657321726,
+            "gap_mil": 65.248886849,
+            "edge_mm": [
+              71.085405239,
+              55.044983986
+            ],
+            "zone_mm": [
+              72.517,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 0.1016,
+            "source": {
+              "section": "Via",
+              "line": 122,
+              "aperture": "D16",
+              "shape": "C",
+              "size_mm": [
+                0.508
+              ],
+              "kind": "flash",
+              "center_mm": [
+                70.866,
+                54.91701
+              ]
+            }
+          }
+        },
+        "lower_margin": {
+          "raw_intersections": 0,
+          "details": [],
+          "raw_gap_mm": 0.70899,
+          "intersections_excluding_exact_npth": 0,
+          "nearest_excluding_exact_npth": {
+            "gap_mm": 0.70899,
+            "gap_mil": 27.912992126,
+            "edge_mm": [
+              56.134,
+              55.17101
+            ],
+            "zone_mm": [
+              56.134,
+              55.88
+            ],
+            "edge_to_nearest_drill_mm": 0.1016,
+            "source": {
+              "section": "Via",
+              "line": 121,
+              "aperture": "D16",
+              "shape": "C",
+              "size_mm": [
+                0.508
+              ],
+              "kind": "flash",
+              "center_mm": [
+                56.134,
+                54.91701
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "限 R3 固定范围的标称 CAM 几何复核，不能据此签核生产。未读取 EDA 内的禁布规则。",
+    "边界相切计入命中。仅单列与非金属化圆孔精确同心同径的圆闪图元。",
+    "右侧扩展区与右上安装孔相交。复核钻孔对位公差和紧固件。",
+    "仍需检查天线下方基材、屏背板、电池、外壳，并实测射频。"
+  ]
+}

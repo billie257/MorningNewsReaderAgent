@@ -1,0 +1,127 @@
+{
+  "family": "morning-esp32s3-75-v1",
+  "version": "0.2.0",
+  "created": "2027-01-01T13:05:27.367241+00:00",
+  "task": "保留功能和型号，帮我降低采购成本，按9块主板比较。",
+  "parent_id": "875e224da3aabfc64e198f7d15aeb369456361fe07adaa8ea08ae8da62c9bb43",
+  "variant": "color",
+  "action": "cost",
+  "profile": {
+    "mcu": "ESP32-S3-WROOM-1-N16R8",
+    "board_mm": [
+      91.44,
+      63.5
+    ],
+    "layers": 4,
+    "radio": [
+      "Wi-Fi",
+      "BLE"
+    ],
+    "charging": "USB-C / BQ24074 / 1S",
+    "connector": "J3 · 9 contacts + 2 mechanical lands",
+    "resolution": [
+      800,
+      480
+    ],
+    "display_inches": 7.5,
+    "power": "GPIO14 → U4 → EPD_3V3"
+  },
+  "plan": {
+    "request_id": "70958140d680ba41411ef344761005084743be825a3836cef865fef4e4a681b1",
+    "action": "cost",
+    "locks": [
+      "board",
+      "mounting_holes",
+      "antenna",
+      "usb",
+      "buttons",
+      "battery",
+      "library"
+    ],
+    "quantity": 9,
+    "reason": "锁定电路、板框、工艺和料号，按九块合并相同物料，对比满足起订量的基准采购与额外备料的阶梯总价。缺价缺货单列，禁止将局部差额解释为整机降本。",
+    "unresolved": []
+  },
+  "model": "Codex (GPT-6)",
+  "production_release": false,
+  "mode": "procurement",
+  "locks": {
+    "ok": true,
+    "color": true,
+    "outlines": 1,
+    "mounting_holes": 4,
+    "keepouts": 1,
+    "components": 59,
+    "symbols": 59,
+    "pads": 239,
+    "vias": 89,
+    "tracks_before": 502,
+    "tracks_after": 500,
+    "removed_tracks": 5,
+    "added_tracks": 3,
+    "pad_changes": {
+      "J3.9": [
+        "EPD_3V3",
+        "EPD_PWR"
+      ],
+      "U1.23": [
+        "",
+        "EPD_PWR"
+      ]
+    },
+    "pours": 1,
+    "silkscreen_changes": 1
+  },
+  "pricing": {
+    "supplier": "LCSC Electronics",
+    "observed_on": "2027-01-01",
+    "currency": "USD",
+    "unit": "piece",
+    "tax": "as_displayed",
+    "shipping": "excluded",
+    "basis": "公开页面缓存样例，检索日期为 observed_on。cache_age 表示检索时网页索引标注的缓存时长。仅按页面单价计料款，未核实税制，不另加税费、运费或服务费。库存为网页快照，非当前可下单承诺。",
+    "status": "PARTIAL",
+    "boards": 9,
+    "parts": 39,
+    "priced": 32,
+    "baseline": "115.4472",
+    "optimized": "111.6810",
+    "savings": "3.7662",
+    "savings_pct": "3.26",
+    "extra_units": 14,
+    "order_total": null,
+    "missing": [
+      "C23098",
+      "C302049",
+      "C861454",
+      "C96453"
+    ],
+    "unavailable": [
+      "C132554",
+      "C2913202",
+      "C519438"
+    ],
+    "sha256": {
+      "library": "ef88d04b699e23fd98c413a429246c7cf880bfaa5f273701248f24065c62a522",
+      "quotes": "e131e6065f934f7412a896033701d28337f3cf056b1eaf24bd0a4924540cbf86"
+    }
+  },
+  "files": {
+    "pcb/PCB1.epcb2": "533687c28bf5f169efc16137ba2a7fb16f4e0602379cc21a43aa214e18bd1aee",
+    "sch/MorningNews/MorningNews.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sch/MorningNews/MorningNews.ecfg": "1ac5b9d4d57a2596bffd788466796b49e9a592c272106397948d150ba7b3eb56",
+    "sch/MorningNews/04 MCU and EPD.esch2": "91569145518bf5d71e3eb832f2c8601e97c27915f1a82acf2ad87ccf9d141c2e",
+    "sch/MorningNews/03 Power.esch2": "245caddbfc723b4ed49966ad8aae0f5fd5eafa133f6610affc29c2c0592f7487",
+    "sch/MorningNews/02 Battery.esch2": "a10294ca8bf5d6a3d638f06964f8da8226e6862463486a9a0b8a9e1f8d6d0407",
+    "sch/MorningNews/01 Type-C.esch2": "ea9a15c42657c76877f03e88c6ddc90255f30dcdcbe3e8bb8875ea3efa387eab",
+    "Reader-Color.eprj3": "7b86c454fe6a763fd695e5cc5514ec6a4ff5f0061c4b78c3a2c57e9dc17f642d"
+  },
+  "support": {
+    "display.yaml": "e699dd18fecf5cad08fb0515b3873cd5279f004e46e79c5300665eb54dac0e66",
+    "panel.json": "b8c4b607b102a8e922efba5de1fac76c29463479adfd17830cebf93440b9ae88",
+    "harness.json": "0a55ca140c85dbbe5e99497ce729d1f667ead5422f266a3c0670ea0d20c22c3e",
+    "library.csv": "ef88d04b699e23fd98c413a429246c7cf880bfaa5f273701248f24065c62a522"
+  },
+  "project": "Reader-Color/Reader-Color.eprj3",
+  "complete": true
+}

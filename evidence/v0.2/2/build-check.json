@@ -1,0 +1,9 @@
+{
+  "status": "compiled",
+  "compiler": "ESPHome",
+  "version": "2026.12.3",
+  "source_sha256": "e699dd18fecf5cad08fb0515b3873cd5279f004e46e79c5300665eb54dac0e66",
+  "firmware_sha256": "32ffd3651aa8b5e8406a5ecede04cff48b5634af86df9bf67630ca7b29fbf97b",
+  "firmware_bytes": 292544,
+  "board_tested": false
+}

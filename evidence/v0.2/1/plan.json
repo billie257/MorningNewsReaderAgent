@@ -1,0 +1,16 @@
+{
+  "request_id": "2bf80a8da58850287e9a2edbdb959adca70a364614b35f6a1392d646a6fca24f",
+  "action": "mono",
+  "locks": [
+    "board",
+    "mounting_holes",
+    "antenna",
+    "usb",
+    "buttons",
+    "battery",
+    "library"
+  ],
+  "quantity": 1,
+  "reason": "阅读器需要 Wi-Fi、蓝牙和 Type-C 单节锂电池充电。选择已有 7.5 英寸单片选 V2 作为第一版，保留 USB、按键和板框。无线收报应用与实物验证单列。",
+  "unresolved": []
+}

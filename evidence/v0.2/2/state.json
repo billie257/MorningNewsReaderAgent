@@ -1,0 +1,273 @@
+{
+  "family": "morning-esp32s3-75-v1",
+  "version": "0.2.0",
+  "created": "2027-01-01T13:01:59.722724+00:00",
+  "task": "换为7.5英寸彩色屏，保留USB、按键、板框和安装孔。",
+  "parent_id": "456c7c520c6c113ca50af983bf654af51f36c2c098c7cdc9a4f6c48f186d2ff0",
+  "variant": "color",
+  "action": "color",
+  "profile": {
+    "mcu": "ESP32-S3-WROOM-1-N16R8",
+    "board_mm": [
+      91.44,
+      63.5
+    ],
+    "layers": 4,
+    "radio": [
+      "Wi-Fi",
+      "BLE"
+    ],
+    "charging": "USB-C / BQ24074 / 1S",
+    "connector": "J3 · 9 contacts + 2 mechanical lands",
+    "resolution": [
+      800,
+      480
+    ],
+    "display_inches": 7.5,
+    "power": "GPIO14 → U4 → EPD_3V3"
+  },
+  "plan": {
+    "request_id": "9bee224fbe5d713f8aea74afc80185f29607c24184fd8c766f3a22c6efb87d5a",
+    "action": "color",
+    "locks": [
+      "board",
+      "mounting_holes",
+      "antenna",
+      "usb",
+      "buttons",
+      "battery",
+      "library"
+    ],
+    "quantity": 1,
+    "reason": "选用同分辨率的 H 款四色模块。保留 USB、按键、板框和安装孔，在副本上断开 J3.9 与电源的旧支路，改由空闲 GPIO21 控制，复验引脚和走线。",
+    "unresolved": []
+  },
+  "model": "Codex (GPT-6)",
+  "production_release": false,
+  "display": {
+    "platform": "epaper_spi",
+    "model": "Waveshare-7.5in-H",
+    "controls": {
+      "enable": 14,
+      "pwr": 21
+    },
+    "source_sha256": "dc2dc4a89deca1661b683a824ee513b99cecba265b1352e1ad3218be3a1fde67",
+    "firmware_sha256": "e699dd18fecf5cad08fb0515b3873cd5279f004e46e79c5300665eb54dac0e66",
+    "board_tested": false
+  },
+  "sync": {
+    "ok": true,
+    "imported": true,
+    "changes": [
+      "J3.9",
+      "U1.23"
+    ],
+    "removed": 5,
+    "top": 3,
+    "pours": 1,
+    "saved": true,
+    "drc": "passed",
+    "errors": 0,
+    "ratlines": 0,
+    "issues": [],
+    "bridge_version": "4.1.148.7025a4ca",
+    "session_closed": true
+  },
+  "locks": {
+    "ok": true,
+    "color": true,
+    "outlines": 1,
+    "mounting_holes": 4,
+    "keepouts": 1,
+    "components": 59,
+    "symbols": 59,
+    "pads": 239,
+    "vias": 89,
+    "tracks_before": 502,
+    "tracks_after": 500,
+    "removed_tracks": 5,
+    "added_tracks": 3,
+    "pad_changes": {
+      "J3.9": [
+        "EPD_3V3",
+        "EPD_PWR"
+      ],
+      "U1.23": [
+        "",
+        "EPD_PWR"
+      ]
+    },
+    "pours": 1,
+    "silkscreen_changes": 1
+  },
+  "mode": "native",
+  "build": {
+    "status": "compiled",
+    "compiler": "ESPHome",
+    "version": "2026.12.3",
+    "source_sha256": "e699dd18fecf5cad08fb0515b3873cd5279f004e46e79c5300665eb54dac0e66",
+    "firmware_sha256": "32ffd3651aa8b5e8406a5ecede04cff48b5634af86df9bf67630ca7b29fbf97b",
+    "firmware_bytes": 292544,
+    "board_tested": false
+  },
+  "electrical": {
+    "verdict": "MATCH",
+    "trace": [
+      {
+        "signal": "clk",
+        "path": "U1.7 → EPD_CLK → J3.4",
+        "board_gpio": 7,
+        "firmware_gpio": 7,
+        "line": 19
+      },
+      {
+        "signal": "mosi",
+        "path": "U1.17 → EPD_MOSI → J3.3",
+        "board_gpio": 9,
+        "firmware_gpio": 9,
+        "line": 20
+      },
+      {
+        "signal": "cs",
+        "path": "U1.18 → EPD_CS_N → J3.5",
+        "board_gpio": 10,
+        "firmware_gpio": 10,
+        "line": 25
+      },
+      {
+        "signal": "dc",
+        "path": "U1.19 → EPD_DC → J3.6",
+        "board_gpio": 11,
+        "firmware_gpio": 11,
+        "line": 26
+      },
+      {
+        "signal": "rst",
+        "path": "U1.20 → EPD_RST_N → J3.7",
+        "board_gpio": 12,
+        "firmware_gpio": 12,
+        "line": 27
+      },
+      {
+        "signal": "busy",
+        "path": "U1.21 → EPD_BUSY_N → J3.8",
+        "board_gpio": 13,
+        "firmware_gpio": 13,
+        "line": 29
+      }
+    ],
+    "findings": [],
+    "protected_gpio_nets": {
+      "19": "USB_DM",
+      "20": "USB_DP",
+      "4": "WAKE_N",
+      "0": "BOOT_N"
+    },
+    "selects": {
+      "required": 1,
+      "available": 1
+    },
+    "steps": [
+      "wiring",
+      "selects",
+      "power"
+    ],
+    "power_controls": {
+      "enable": 14,
+      "pwr": 21
+    },
+    "pins": 231,
+    "nets": 45
+  },
+  "checks": {
+    "schematic_drc": 0,
+    "pcb_state": "passed",
+    "pcb_errors": 0,
+    "ratlines": 0,
+    "bom_rows": 39,
+    "bom_parts": 55,
+    "plot_files": 18,
+    "plot_extensions": [
+      ".DRL",
+      ".G1",
+      ".G2",
+      ".GBL",
+      ".GBO",
+      ".GBS",
+      ".GCL",
+      ".GDD",
+      ".GDL",
+      ".GKO",
+      ".GTL",
+      ".GTO",
+      ".GTP",
+      ".GTS",
+      ".JSON",
+      ".TXT"
+    ],
+    "copper_layers": [
+      ".GTL",
+      ".GBL",
+      ".G1",
+      ".G2"
+    ],
+    "plot_names": [
+      "Drill_NPTH_Through.DRL",
+      "Drill_PTH_Through.DRL",
+      "Drill_PTH_Through_Via.DRL",
+      "FlyingProbeTesting.json",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_CustomLayer1.GCL",
+      "Gerber_DocumentLayer.GDL",
+      "Gerber_DrillDrawingLayer.GDD",
+      "Gerber_InnerLayer1.G1",
+      "Gerber_InnerLayer2.G2",
+      "Gerber_TopLayer.GTL",
+      "Gerber_TopPasteMaskLayer.GTP",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_TopSolderMaskLayer.GTS",
+      "PCB下单必读.txt"
+    ],
+    "crc_ok": true,
+    "bridge_version": "4.1.148.7025a4ca",
+    "mode": "OFFLINE",
+    "session_closed": true,
+    "source_sha256": {
+      "pcb/PCB1.epcb2": "533687c28bf5f169efc16137ba2a7fb16f4e0602379cc21a43aa214e18bd1aee",
+      "sch/MorningNews/MorningNews.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sch/MorningNews/MorningNews.ecfg": "1ac5b9d4d57a2596bffd788466796b49e9a592c272106397948d150ba7b3eb56",
+      "sch/MorningNews/04 MCU and EPD.esch2": "91569145518bf5d71e3eb832f2c8601e97c27915f1a82acf2ad87ccf9d141c2e",
+      "sch/MorningNews/03 Power.esch2": "245caddbfc723b4ed49966ad8aae0f5fd5eafa133f6610affc29c2c0592f7487",
+      "sch/MorningNews/02 Battery.esch2": "a10294ca8bf5d6a3d638f06964f8da8226e6862463486a9a0b8a9e1f8d6d0407",
+      "sch/MorningNews/01 Type-C.esch2": "ea9a15c42657c76877f03e88c6ddc90255f30dcdcbe3e8bb8875ea3efa387eab",
+      "Reader-Color.eprj3": "7b86c454fe6a763fd695e5cc5514ec6a4ff5f0061c4b78c3a2c57e9dc17f642d"
+    }
+  },
+  "antenna": "REVIEW",
+  "artifacts": {
+    "plots.zip": "2c5548b2ce33c20094a9ccd42f4b4a052e4af551a6787906ac6096a806737b98",
+    "bom.csv": "ceb240d0748f8bf061f3b11715a9c8348e291c06263d44e0ddd65b6439e4f12b",
+    "placement.csv": "3f403b939c830e7f9fa420f73ec776be641333738a9fa2ed92dd7140e02a37b2"
+  },
+  "files": {
+    "pcb/PCB1.epcb2": "533687c28bf5f169efc16137ba2a7fb16f4e0602379cc21a43aa214e18bd1aee",
+    "sch/MorningNews/MorningNews.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sch/MorningNews/MorningNews.ecfg": "1ac5b9d4d57a2596bffd788466796b49e9a592c272106397948d150ba7b3eb56",
+    "sch/MorningNews/04 MCU and EPD.esch2": "91569145518bf5d71e3eb832f2c8601e97c27915f1a82acf2ad87ccf9d141c2e",
+    "sch/MorningNews/03 Power.esch2": "245caddbfc723b4ed49966ad8aae0f5fd5eafa133f6610affc29c2c0592f7487",
+    "sch/MorningNews/02 Battery.esch2": "a10294ca8bf5d6a3d638f06964f8da8226e6862463486a9a0b8a9e1f8d6d0407",
+    "sch/MorningNews/01 Type-C.esch2": "ea9a15c42657c76877f03e88c6ddc90255f30dcdcbe3e8bb8875ea3efa387eab",
+    "Reader-Color.eprj3": "7b86c454fe6a763fd695e5cc5514ec6a4ff5f0061c4b78c3a2c57e9dc17f642d"
+  },
+  "support": {
+    "display.yaml": "e699dd18fecf5cad08fb0515b3873cd5279f004e46e79c5300665eb54dac0e66",
+    "panel.json": "b8c4b607b102a8e922efba5de1fac76c29463479adfd17830cebf93440b9ae88",
+    "harness.json": "0a55ca140c85dbbe5e99497ce729d1f667ead5422f266a3c0670ea0d20c22c3e",
+    "library.csv": "ef88d04b699e23fd98c413a429246c7cf880bfaa5f273701248f24065c62a522"
+  },
+  "project": "Reader-Color/Reader-Color.eprj3",
+  "complete": true
+}

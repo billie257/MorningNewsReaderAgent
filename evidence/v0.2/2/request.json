@@ -1,0 +1,48 @@
+{
+  "request_id": "9bee224fbe5d713f8aea74afc80185f29607c24184fd8c766f3a22c6efb87d5a",
+  "data": {
+    "task": "换为7.5英寸彩色屏，保留USB、按键、板框和安装孔。",
+    "parent": "mono",
+    "parent_id": "456c7c520c6c113ca50af983bf654af51f36c2c098c7cdc9a4f6c48f186d2ff0",
+    "supported": {
+      "mcu": "ESP32-S3-WROOM-1-N16R8",
+      "board_mm": [
+        91.44,
+        63.5
+      ],
+      "layers": 4,
+      "radio": [
+        "Wi-Fi",
+        "BLE"
+      ],
+      "charging": "USB-C / BQ24074 / 1S",
+      "connector": "J3 · 9 contacts + 2 mechanical lands",
+      "resolution": [
+        800,
+        480
+      ],
+      "display_inches": 7.5,
+      "power": "GPIO14 → U4 → EPD_3V3"
+    },
+    "options": {
+      "mono": "V2 800×480，单片选，PWR 与 VCC 受控共电源",
+      "color": "H 31123 800×480，单片选四色，单独引出 GPIO21 控制 PWR",
+      "cost": "保持设计与型号，按阶梯价优化采购量，缺货缺价不报整板总价"
+    },
+    "allowed": [
+      "color",
+      "cost"
+    ],
+    "quantity": 1,
+    "locks": [
+      "board",
+      "mounting_holes",
+      "antenna",
+      "usb",
+      "buttons",
+      "battery",
+      "library"
+    ]
+  },
+  "instructions": "根据需求和上版独立选择 action。输出 JSON，字段为 request_id、action、locks、quantity、reason、unresolved。原样保留锁定项和数量，reason 写设计依据。unresolved 为未满足要求的字符串数组，有缺项时不要生成工程。"
+}
