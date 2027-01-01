@@ -1,0 +1,13 @@
+{
+  "name": "Waveshare 7.5inch e-Paper Module (E) 1024×600",
+  "source": "https://docs.waveshare.net/7.5inch_e-Paper_E/ESP32/",
+  "spec": "SPI 模组分 M 区和 S 区。CS_M 和 CS_S 必须分别选通，另有 DIN、SCLK、DC、RST、BUSY 和 PWR。厂商 ESP32-S3 例程将 CS_S 指派给 IO9，仅为举例。PWR 能否与供电同时拉高有待确认。",
+  "selects": [
+    "CS_M",
+    "CS_S"
+  ],
+  "power": "unknown",
+  "example_gpio": {
+    "CS_S": 9
+  }
+}

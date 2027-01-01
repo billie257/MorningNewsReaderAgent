@@ -18,6 +18,7 @@ __pycache__/
 .platformio/
 build/
 runs/
+*.egg-info/
 *.log
 *.tmp
 .DS_Store

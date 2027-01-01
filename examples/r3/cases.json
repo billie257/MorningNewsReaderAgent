@@ -1,0 +1,22 @@
+{
+  "A": {
+    "firmware": "firmware/morning.yaml",
+    "panel": "panels/mono.json",
+    "task": "保持原屏、线束、USB 和按键，检查固件与电路的屏幕接口是否一致。"
+  },
+  "B": {
+    "firmware": "firmware/cs8.yaml",
+    "panel": "panels/mono.json",
+    "task": "保持原屏、线束、USB 和按键，检查固件与电路的屏幕接口是否一致。"
+  },
+  "C": {
+    "firmware": "firmware/morning.yaml",
+    "panel": "panels/color.json",
+    "task": "换成这款彩色模块，保留既有接口、线束、USB 和按键。能否直接连接，修改建议是什么？"
+  },
+  "D": {
+    "firmware": "firmware/morning.yaml",
+    "panel": "panels/unspecified.json",
+    "task": "换成这款彩色模块，保留既有接口、线束、USB 和按键。能否直接连接，修改建议是什么？"
+  }
+}

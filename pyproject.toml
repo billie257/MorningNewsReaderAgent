@@ -15,7 +15,10 @@ dependencies = ["PyYAML>=6,<7"]
 morning-agent = "newsagent.cli:main"
 
 [tool.setuptools]
-packages = ["newsagent"]
+packages = ["newsagent", "newsagent.fixtures"]
+
+[tool.setuptools.package-dir]
+"newsagent.fixtures" = "examples/r3"
 
 [tool.setuptools.package-data]
-newsagent = ["*.js", "*.json"]
+"newsagent.fixtures" = ["*.json", "firmware/*.yaml", "panels/*.json", "snapshot/*.json", "snapshot/*.net"]

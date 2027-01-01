@@ -1,0 +1,9 @@
+{
+  "name": "Waveshare 7.5inch e-Paper HAT (H) 候选",
+  "source": "https://docs.waveshare.net/7.5inch_e-Paper_HAT_H/User-Guide-ESP32/",
+  "spec": "四线 SPI 模组。需要一个 CS、DIN、SCLK、DC、RST、BUSY。原厂用独立 GPIO 驱动 PWR 的示例不等同于强制时序要求。未提供实际驱动板版次或能否与 VCC 同步的证据。",
+  "selects": [
+    "CS"
+  ],
+  "power": "unknown"
+}
