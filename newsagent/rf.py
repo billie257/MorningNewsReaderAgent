@@ -4,6 +4,7 @@ Geometry routines adapted from the project's original R3 CAM audit. All
 calculations use mm. A true projection_clear is not a production sign-off.
 """
 from collections import Counter
+from datetime import datetime
 import hashlib
 import io
 import math
@@ -259,6 +260,25 @@ def report(items, rect, drills):
                     zone_mm=q, edge_to_nearest_drill_mm=witness, source=meta))
 
 
+def _batch(files):
+    """One native export may straddle a whole-second boundary between files."""
+    versions, times = set(), []
+    for name in (OUTLINE, *COPPER, *DRILLS):
+        head, end = (";EasyEDA Pro Client v", "") if name in DRILLS else ("G04 EasyEDA Pro v", "*")
+        headers = [line for line in files[name].decode("ascii").splitlines() if line.startswith(head)]
+        require(len(headers) == 1, f"导出头缺失或重复 {name}")
+        found = re.fullmatch(re.escape(head) + r"(\d+(?:\.\d+)+), (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)"
+                             + re.escape(end), headers[0])
+        require(found, f"导出头无效 {name}")
+        versions.add(found[1])
+        times.append(datetime.strptime(found[2], "%Y-%m-%d %H:%M:%S"))
+        if name == OUTLINE:
+            stamp = headers[0]
+    require(len(versions) == 1 and (max(times) - min(times)).total_seconds() <= 1,
+            f"光绘与钻孔导出批次不同 {sorted(versions)} {min(times)} 至 {max(times)}")
+    return stamp
+
+
 def _decode_archive(binary):
     with zipfile.ZipFile(io.BytesIO(binary)) as z:
         entries = z.infolist()
@@ -272,19 +292,12 @@ def _decode_archive(binary):
         require(relevant == need, "R3 板框、四铜层或三份钻孔清单不符")
         require(z.testzip() is None, "光绘 CRC 校验失败")
         files = {name: z.read(name) for name in need}
-    stamp = files[OUTLINE].decode("ascii").splitlines()
-    require(len(stamp) > 1 and re.fullmatch(r"G04 EasyEDA Pro v[\d.]+, [\d: -]+\*", stamp[1]),
-            "光绘导出头无效")
-    for name in COPPER:
-        require(stamp[1].encode() in files[name].splitlines(), f"光绘导出批次不同 {name}")
-    drill_stamp = stamp[1][4:-1].replace("Pro v", "Pro Client v")
-    for name in DRILLS:
-        require((";"+drill_stamp).encode() in files[name].splitlines(), f"钻孔导出批次不同 {name}")
+    stamp = _batch(files)
     outline = gerber(OUTLINE, files[OUTLINE])
     contour = [(0, 0), (0, 63.5), (91.44, 63.5), (91.44, 0), (0, 0)]
     require([item[1] for item in outline] == list(zip(contour, contour[1:]))
             and all(item[3]["kind"] == "line" for item in outline), "板框与 R3 不符")
-    return files, stamp[1]
+    return files, stamp
 
 
 def _drills(files):

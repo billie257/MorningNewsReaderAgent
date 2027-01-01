@@ -11,7 +11,9 @@ python -B -c "from pathlib import Path; import sys,json; from newsagent.rf impor
 python -B -m unittest tests.test_rf -v
 ```
 
-六个基础测试可独立运行。若本机保留了 `runs/live1/eda/plots.zip` 或 `runs/live2/eda/plots.zip`（同样识别 `proof1`、`proof2` 目录），另两个测试会核对实包及其临时副本。负例包括投影内多一段铜线或一个钻孔、安装孔微小错位和模组焊盘基准变化。缺少本地实包时，这两项显示跳过。
+七个基础测试可独立运行。若本机保留了 `runs/live1/eda/plots.zip` 或 `runs/live2/eda/plots.zip`（同样识别 `proof1`、`proof2` 和 `proof2b` 目录），另两个测试会核对实包及其临时副本。负例包括投影内多一段铜线或一个钻孔、安装孔微小错位和模组焊盘基准变化。缺少本地实包时，这两项显示跳过。
+
+导出头的时间只精确到秒。要求板框、四个铜层和三份钻孔各有唯一有效的导出头，客户端版本相同，最早到最晚相差至多一秒，以兼容跨秒写入。时间仅是筛查条件，仍需核对本次原生导出的 ZIP 摘要、板框、钻孔、焊盘位置和实际铜图。
 
 ## 如何读结果
 

@@ -9,7 +9,7 @@ from newsagent import rf
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCAL = [ROOT / "runs" / name / "eda/plots.zip" for name in ("live1", "live2", "proof1", "proof2")]
+LOCAL = [ROOT / "runs" / name / "eda/plots.zip" for name in ("live1", "live2", "proof1", "proof2", "proof2b")]
 RECT = (1, 1, 2, 2)
 
 
@@ -57,6 +57,19 @@ class Geometry(unittest.TestCase):
         for command in ("%LPC*%", "G02X0Y0I1J1D01*", "G37*", "G54D66*", "G01X0Y0D01*"):
             with self.subTest(command=command), self.assertRaises(ValueError):
                 sample(command)
+
+    def test_batch_boundary_and_mixed_exports(self):
+        layer = b"G04 EasyEDA Pro v4.1.148, 2027-01-01 23:59:59*"
+        drill = b";EasyEDA Pro Client v4.1.148, 2027-01-02 00:00:00"
+        files = {k: layer for k in (*rf.COPPER, rf.OUTLINE)}
+        files.update({k: drill for k in rf.DRILLS})
+        self.assertEqual(layer.decode(), rf._batch(files))
+        for bad in (drill.replace(b"00:00:00", b"00:00:01"), drill.replace(b".148", b".149"),
+                    drill + b"\n" + drill, b"", b"invalid"):
+            with self.subTest(header=bad), self.assertRaises(ValueError):
+                rf._batch({**files, rf.PTH: bad})
+        with self.assertRaises(ValueError):
+            rf._batch({**files, rf.COPPER[1]: layer.replace(b":59*", b":58*")})
 
     def test_incomplete_zip_is_not_clear(self):
         with TemporaryDirectory() as tmp:
