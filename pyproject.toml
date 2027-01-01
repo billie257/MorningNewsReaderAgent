@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "morning-news-reader-agent"
+version = "0.1.0"
+description = "Review SPI e-paper wiring, EDA netlists and ESPHome GPIO assignments"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["PyYAML>=6,<7"]
+
+[project.scripts]
+morning-agent = "newsagent.cli:main"
+
+[tool.setuptools]
+packages = ["newsagent"]
+
+[tool.setuptools.package-data]
+newsagent = ["*.js", "*.json"]
