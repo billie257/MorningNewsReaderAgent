@@ -10,6 +10,8 @@ from . import firmware, report
 
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
+if (Path(__file__).parent / "examples/wishes").is_dir():
+    EXAMPLES = Path(__file__).parent / "examples"
 R3 = EXAMPLES / "r3"
 H_PANEL = EXAMPLES / "wishes" / "display" / "hat-h.json"
 H_DRIVER = "Waveshare-7.5in-H"
@@ -59,6 +61,15 @@ def read_controls(path: Path) -> dict:
         controls[key] = int(m[1])
     if "enable" not in controls:
         raise ValueError("未配置主板 EPD_EN")
+    displays = config.get("display")
+    if not isinstance(displays, list) or len(displays) != 1 or not isinstance(displays[0], dict):
+        raise ValueError("需要唯一的屏幕驱动配置")
+    driver = displays[0]
+    expected = ("epaper_spi", H_DRIVER) if "pwr" in controls else ("waveshare_epaper", "7.50inv2")
+    if (driver.get("platform"), driver.get("model")) != expected:
+        raise ValueError("实际驱动与屏幕供电方案不符")
+    if driver.get("busy_pin") != {"number": "GPIO13", "inverted": True}:
+        raise ValueError("BUSY 必须接 GPIO13 且低电平为忙")
     return controls
 
 

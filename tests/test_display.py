@@ -105,6 +105,8 @@ class DisplayTests(unittest.TestCase):
         for text in (raw.replace("GPIO21", "GPIO14"), raw.replace("GPIO21", "!secret fn"),
                      raw.replace("epd_pwr", "epd_enable"), raw.replace("1200", "800"),
                      raw.replace("enable_on_boot: true", "enable_on_boot: false"),
+                     raw.replace("Waveshare-7.5in-H", "7.50inv2"),
+                     raw.replace("inverted: true", "inverted: false"),
                      raw + "power_supply: []\n"):
             with self.subTest(), self.assertRaises(ValueError):
                 self.path.write_text(text, encoding="utf-8")
