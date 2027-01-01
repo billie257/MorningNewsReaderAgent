@@ -101,7 +101,7 @@ def _copper(path, uuid):
     return [".GTL", ".GBL"] + [f".G{i - 14}" for i in sorted(used) if i >= 15]
 
 
-_CHECK = r"""
+_READY = r"""
 function check(valid, label) {
     if (!valid) throw new Error(label);
 }
@@ -132,6 +132,7 @@ async function select(id, board) {
     const active = board ? await eda.dmt_Pcb.getCurrentPcbInfo()
                          : await schematic.getCurrentSchematicPageInfo();
     check(active?.uuid === id, 'wrong document');
+    return tab;
 }
 async function consistent() {
     const state = await eda.sch_Document.waitForAllDocsConsistent({timeoutMs: 60000});
@@ -145,7 +146,9 @@ const schDrc = await eda.sch_Drc.check(true, false, true);
 check(Array.isArray(schDrc), 'missing schematic DRC');
 await consistent();
 const schNet = await (await eda.sch_ManufactureData.getNetlistFile('schematic', 'JLCEDA')).text();
-await select(target.pcb, true);
+const boardTab = await select(target.pcb, true);
+"""
+_CHECK = _READY + r"""
 const pcbDrc = await eda.pcb_Drc.checkDetailed({includeGroups: true});
 let batch = await eda.pcb_Document.getRatlines();
 const rat = {items: [...batch.items], total: batch.total, hasMore: batch.hasMore};
@@ -163,7 +166,7 @@ const pcbNet = await (await eda.pcb_ManufactureData.getNetlistFile('board', 'JLC
 return {ok: true, schDrc, pcbDrc, rat, schNet, pcbNet};
 """
 
-_EXPORT = r"""
+_ENCODE = r"""
 const active = await eda.dmt_Pcb.getCurrentPcbInfo();
 if (active?.uuid !== target.pcb) throw new Error('wrong PCB selected');
 async function encode(file) {
@@ -176,6 +179,8 @@ async function encode(file) {
     return result;
 }
 const data = eda.pcb_ManufactureData;
+"""
+_EXPORT = _ENCODE + r"""
 const bom = await encode(await data.getBomFile('bom', 'csv'));
 const plots = await encode(await data.getGerberFile());
 return {ok: true, bom, plots};
@@ -252,6 +257,10 @@ def _collect(session, work, target, export, approve, mcu, connector):
     sch_id, sch_pins, sch_parts = _net(value["schNet"])
     pcb_id, pcb_pins, pcb_parts = _net(value["pcbNet"])
     _require(sch_id == pcb_id, "两份网表工程标识不符")
+    if "expected" in target:
+        for pins in (sch_pins, pcb_pins):
+            _require({f"{r}.{p}": v for (r, p), v in pins.items()} == target["expected"],
+                     "工程与目标端点表存在意外差异，拒绝导出")
     outputs = {"schematic.net": value["schNet"].encode(), "pcb.net": value["pcbNet"].encode()}
     if export:
         clean = not sch and pcb["state"] == "passed" and rat["total"] == 0
@@ -314,7 +323,7 @@ def _recover_open(copy, prior):
     return owned[0]["status"] == "closed"
 
 
-def _capture(project, out, export, approve, mcu, connector):
+def _capture(project, out, export, approve, mcu, connector, attachments=False, expected=None):
     _require(project.suffix.lower() == ".eprj3" and project.stem not in {".", ".."} and
              project.is_file() and not project.is_symlink(),
              "请选择已保存的 .eprj3 工程文件")
@@ -324,6 +333,8 @@ def _capture(project, out, export, approve, mcu, connector):
              "输出必须是原工程外的新目录或空目录")
     before = _fingerprints(project)
     target = _identity(project, before)
+    if expected is not None:
+        target["expected"] = expected
     if export:
         pcb = next(p for p in before if p.suffix == ".epcb2")
         target["copper"] = _copper(project.parent / pcb, target["pcb"])
@@ -350,6 +361,37 @@ def _capture(project, out, export, approve, mcu, connector):
             _require(mode["status"] == "alive" and mode["mode"] == opened["mode"] == "OFFLINE",
                      "无法确认专用会话离线运行")
             checks, outputs = _collect(session, work, target, export, approve, mcu, connector)
+            if attachments:
+                script = _ENCODE + """
+const pcbTab = await eda.dmt_EditorControl.openDocument(target.pcb);
+await eda.dmt_EditorControl.activateDocument(pcbTab);
+if (!(await eda.dmt_EditorControl.waitForDocumentReady(pcbTab, 30000))) throw Error('PCB not ready');
+await eda.pcb_Document.zoomToBoardOutline();
+await new Promise(r=>setTimeout(r,700));
+const board = await encode(await eda.dmt_EditorControl.getCurrentRenderedAreaImage(pcbTab));
+const picks = target.placement ? await encode(await data.getPickAndPlaceFile('positions','csv','mm')) : null;
+const page = await eda.dmt_EditorControl.openDocument(target.pages[0]);
+await eda.dmt_EditorControl.activateDocument(page);
+if (!(await eda.dmt_EditorControl.waitForDocumentReady(page,30000)) ||
+    (await eda.dmt_Schematic.getCurrentSchematicPageInfo())?.uuid !== target.pages[0] ||
+    !(await eda.sch_Document.waitForAllDocsConsistent({timeoutMs:60000}))?.ok)
+    throw Error('schematic not ready');
+const sheets = await encode(await eda.sch_ManufactureData.getPngFile('sheets', {width:3000}));
+return {ok:true,board,picks,sheets};
+"""
+                extra = _invoke(session, work, dict(target, placement="plots.zip" in outputs), script)
+                outputs["board.png"] = base64.b64decode(extra["board"], validate=True)
+                outputs["sheets.zip"] = base64.b64decode(extra["sheets"], validate=True)
+                _require(outputs["board.png"].startswith(b"\x89PNG"), "PCB 图格式错误")
+                with zipfile.ZipFile(io.BytesIO(outputs["sheets.zip"])) as archive:
+                    _require(archive.testzip() is None and
+                             sum(n.lower().endswith(".png") for n in archive.namelist()) == len(target["pages"]),
+                             "图页预览不完整")
+                if "plots.zip" in outputs:
+                    positions = base64.b64decode(extra["picks"], validate=True)
+                    _require(len(positions.decode("utf-16" if positions.startswith(b"\xff\xfe")
+                                                  else "utf-8-sig").splitlines()) > 1, "贴片坐标为空")
+                    outputs["placement.csv"] = positions
         finally:
             _close(session)
             safe_to_remove = True
@@ -375,11 +417,11 @@ def _capture(project, out, export, approve, mcu, connector):
 
 def capture(project: Path, out: Path, *, export: bool = False,
             approve: Callable[[dict, dict], bool] | None = None,
-            mcu: str = "U1", connector: str = "J3") -> dict:
+            mcu: str = "U1", connector: str = "J3", attachments: bool = False, expected=None) -> dict:
     """Save both native netlists and checks. Optional approve(checks, nets) runs before export."""
     try:
         _require(type(export) is bool, "export 必须是布尔值")
-        return _capture(Path(project), Path(out), export, approve, mcu, connector)
+        return _capture(Path(project), Path(out), export, approve, mcu, connector, attachments, expected)
     except RuntimeError:
         raise
     except Exception as exc:

@@ -71,7 +71,7 @@ def check_board(checks):
         raise ValueError("原理图检查摘要与明细相互矛盾")
 
 
-def evaluate(nets, checks, fw, harness, panel, plan=None):
+def evaluate(nets, checks, fw, harness, panel, plan=None, *, controls=None):
     """Keep board/firmware findings and the test oracle separate."""
     check_board(checks)
     roles = validate(harness, panel)
@@ -161,7 +161,7 @@ def evaluate(nets, checks, fw, harness, panel, plan=None):
             used = {interface.get(roles[k], {}).get("gpio") for k in SPI} | select_gpios
             if same or pwr.get("gpio") is None or pwr.get("gpio") in used:
                 add("POWER_CONTROL", loc, "未发现独立 GPIO 控制 PWR", "核对独立使能通路。")
-            else:
+            elif not controls or controls.get("pwr") != pwr["gpio"]:
                 add("POWER_UNVERIFIED", loc, f"PWR 接 GPIO{pwr['gpio']}，固件未核实独立使能",
                     "核对使能配置、有效电平和上电顺序。", "review")
         elif panel["power"] == "shared" and not same:

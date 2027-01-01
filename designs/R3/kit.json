@@ -1,0 +1,24 @@
+{
+  "project": {
+    "pcb/PCB1.epcb2": "5ebd91b1a3a6312b0dfe25695243bd4f53e0bf6f7fe9227f190626f016d3fedb",
+    "sch/MorningNews/MorningNews.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sch/MorningNews/MorningNews.ecfg": "1ac5b9d4d57a2596bffd788466796b49e9a592c272106397948d150ba7b3eb56",
+    "sch/MorningNews/04 MCU and EPD.esch2": "b3fa7142db87d8669b542c2c8969f2636de643726158dcb75b811b36165b1a53",
+    "sch/MorningNews/03 Power.esch2": "8fd5f0f7399523f82abef8ccf6c8fd29860569ba8eff193efad2b883d81f5751",
+    "sch/MorningNews/02 Battery.esch2": "eae8bc0584c13c97ac86808fab7df79c79f9db8180ddb9707f39663a5faebc65",
+    "sch/MorningNews/01 Type-C.esch2": "db2efff317fc18b530b2c377dc92d425469a1098383fc2a304257af9d29e9d70",
+    "MorningNews-R3.eprj3": "ef8ad3eb19841de7ef7d85bac334ba129b7e86382fbcdd6d3c86216feebc52bb"
+  },
+  "library": "3ee6206c59cbda5d37316054890b76688018d8db9a6cacf5a6a2fdcdcd44867e",
+  "replay": "cda0400e15ec3e69785bff7ed2985b34566d3a092ba5e2012c78f91acaa083cd",
+  "mono": {
+    "pcb/PCB1.epcb2": "2a56aff67d97492aee4e0489ac553fe7043171365f8ace6aead0b4160bb4ee66",
+    "sch/MorningNews/MorningNews.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sch/MorningNews/MorningNews.ecfg": "1ac5b9d4d57a2596bffd788466796b49e9a592c272106397948d150ba7b3eb56",
+    "sch/MorningNews/04 MCU and EPD.esch2": "0ddd2a07e16ce8d0fd521b0f0276320312c93bcbe70fc7e3cbf65aec0759d170",
+    "sch/MorningNews/03 Power.esch2": "a70f0c467e5bff35576bb07e54b526c996a9f4182c95a213d68fa58287adac79",
+    "sch/MorningNews/02 Battery.esch2": "e25ef385807277436a8cb84891f3446ed25bd90dcb09c65863babb3b7ca1e951",
+    "sch/MorningNews/01 Type-C.esch2": "6b117a2355f65f2756296c2557aa74870854c40093ddcd9e68d376f95df807b8",
+    "Reader-Mono.eprj3": "66be12ad66e3aaada0b58f11283c254d47fb2b6cd78fef8ad0fb50b7a903f55a"
+  }
+}
