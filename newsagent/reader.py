@@ -132,7 +132,10 @@ def instantiate(parent, directory, *, color):
         _require(fingerprint(target) == checksum, "源文件在复制期间有变动")
     index = report.read(parent)
     index.update(name=folder, content="MorningNewsReaderAgent · " + revision)
-    report.write(project, index)
+    # Desktop 4.1.148 rewrites the index without a final LF on close. Match its
+    # format at creation so capture can still demand byte-identical inputs.
+    with project.open("xb") as stream:
+        stream.write(json.dumps(index, indent=2, ensure_ascii=False, allow_nan=False).encode())
     old = "V2" if color else "R3"
     new = "H4" if color else "V2"
     for path in dest.rglob("*.esch2"):
@@ -195,8 +198,8 @@ def evaluate(folder, checks, nets, color):
     from . import display, firmware, review
 
     controls = display.read_controls(folder / "display.yaml")
-    expected = {"enable": 14, **({"pwr": 21} if color else {})}
-    _require(controls == expected and nets["gpio_nets"].get("14") == "EPD_EN",
+    expected_controls = {"enable": 14, **({"pwr": 21} if color else {})}
+    _require(controls == expected_controls and nets["gpio_nets"].get("14") == "EPD_EN",
              "受控供电配置或原网络变化")
     panel = report.read(folder / "panel.json")
     _require(panel["power"] == ("independent" if color else "shared"), "电源控制规格不符")

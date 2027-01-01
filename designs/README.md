@@ -1,6 +1,6 @@
-# 晨报阅读器主板的三次迭代
+# 晨报阅读器主板从 R1 到 R4
 
-**建议从 R3 开始看。** 它保留了 R2 的器件和电气连接，集中改进了原理图可读性和天线区约束。三版均为设计评审资料，尚未完成打样、上电和整机验证。R1 含早期自绘符号和封装，**仅作历史对照，禁止用于生产**。
+**建议对照 R3 与 [R4](R4/) 阅读。** R3 是黑白参考板。R4 是 Agent 同步改线后的四色版。各版均为设计评审资料，尚未完成打样、上电和整机验证。R1 含早期自绘符号和封装，**仅作历史对照，禁止用于生产**。
 
 ## 打开工程
 
@@ -11,6 +11,7 @@
 | R1 | [MorningNews / MorningNews-R1.eprj3](R1/MorningNews/MorningNews-R1.eprj3) | [四页图纸](R1/MorningNews/sch/Schematic1/) | [PCB1](R1/MorningNews/pcb/PCB1.epcb2) | 供电路径和整板分区 |
 | R2 | [MorningNews-R2 / MorningNews-R2.eprj3](R2/MorningNews-R2/MorningNews-R2.eprj3) | [四页图纸](R2/MorningNews-R2/sch/MorningNews/) | [PCB1](R2/MorningNews-R2/pcb/PCB1.epcb2) | 库件来源、连接器及焊盘变化 |
 | R3 | [MorningNews-R3 / MorningNews-R3.eprj3](R3/MorningNews-R3/MorningNews-R3.eprj3) | [四页图纸](R3/MorningNews-R3/sch/MorningNews/) | [PCB1](R3/MorningNews-R3/pcb/PCB1.epcb2) | 第 4 页的主控与屏幕接口、板顶天线区 |
+| R4 | [Reader-Color / Reader-Color.eprj3](R4/Reader-Color/Reader-Color.eprj3) | [四页图纸](R4/Reader-Color/sch/MorningNews/) | [PCB1](R4/Reader-Color/pcb/PCB1.epcb2) | [第 4 页](R4/previews/page4.png)与[改线后的 PCB](R4/previews/board.png) |
 
 ## 直接看图
 
