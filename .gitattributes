@@ -1,0 +1,12 @@
+*.eprj3 -text -diff
+*.esch2 -text -diff
+*.epcb2 -text -diff
+*.ecfg -text -diff
+*.evar -text -diff
+*.png binary
+*.pdf binary
+*.yaml text eol=lf
+*.net text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.md text eol=lf
