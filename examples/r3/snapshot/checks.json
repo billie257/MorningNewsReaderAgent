@@ -1,0 +1,8 @@
+{
+  "source": "historical_snapshot",
+  "captured_on": "2026-12-31",
+  "schematic_drc": 0,
+  "pcb_state": "passed",
+  "pcb_errors": 0,
+  "ratlines": 0
+}
