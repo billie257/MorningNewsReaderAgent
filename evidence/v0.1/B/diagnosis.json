@@ -1,0 +1,12 @@
+{
+  "model": {
+    "mode": "host",
+    "name": "Codex (GPT-6)"
+  },
+  "request_id": "dc16376cf0a27820de20229241b6a3a56852b136c3e62b2d33f9167e8f0c58ab",
+  "verdict": "BLOCK",
+  "codes": [
+    "GPIO_MISMATCH"
+  ],
+  "analysis": "原理图、PCB 和固件编译各自通过，实际片选信号由 U1.18（GPIO10）经 EPD_CS_N 到达 J3.5。cs8.yaml 第 25 行却在 GPIO8 驱动片选。保留主板、线束、USB 和按键，把固件该行恢复为 GPIO10，重新编译并用本次报告做差异复验。"
+}

@@ -1,0 +1,14 @@
+{
+  "model": {
+    "mode": "host",
+    "name": "Codex (GPT-6)"
+  },
+  "request_id": "8e770674b44aed6f19fe083dcc70bede54751e37a937ecddc2055e5736623d74",
+  "verdict": "BLOCK",
+  "codes": [
+    "MISSING_CS",
+    "EXAMPLE_PIN",
+    "POWER_UNVERIFIED"
+  ],
+  "analysis": "保留原接口和线束时无法直接改用 E 款。J3.5 只有一路片选，无法分别控制两个分区。原厂示例给 CS_S 的 GPIO9 在本板已接 J3.3 的 MOSI，直接照搬会占用数据线。若要保留 USB 和按键，先评估单片选彩屏，并确认 J3.9 的上电要求。若坚持用 E 款，需增加独立片选通路，更新线束、驱动与对应测试，重新核对两份网表和 PWR 时序。"
+}

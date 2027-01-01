@@ -1,0 +1,21 @@
+{
+  "request_id": "b1a1e3006431280dd7197829b33a7049603dba92d16a54ef10a33586c87e253d",
+  "steps": [
+    "wiring",
+    "selects",
+    "power"
+  ],
+  "aliases": {
+    "VCC": "vcc",
+    "GND": "gnd",
+    "DIN": "mosi",
+    "SCLK": "clk",
+    "CS": "cs",
+    "DC": "dc",
+    "RST": "rst",
+    "BUSY": "busy",
+    "PWR": "pwr"
+  },
+  "cs_count": 1,
+  "power": "shared"
+}

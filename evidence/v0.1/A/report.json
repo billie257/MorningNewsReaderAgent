@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "python": "3.13.12",
+  "timestamp": "2027-01-01T10:47:54.001834+00:00",
+  "command": [
+    "python",
+    "-m",
+    "newsagent",
+    "review",
+    "--case",
+    "A",
+    "--project",
+    "designs/R3/MorningNews-R3/MorningNews-R3.eprj3",
+    "--plan",
+    "runs/host-plan.json",
+    "--model",
+    "Codex (GPT-6)",
+    "--compile",
+    "--export",
+    "--out",
+    "runs/gate-a",
+    "--previous",
+    "runs/gate-b/report.json"
+  ],
+  "case": "A",
+  "source": "原生检查 · MorningNews-R3",
+  "sheet": "04 MCU and EPD",
+  "firmware": "morning.yaml",
+  "task": "保持原屏、线束、USB 和按键，检查固件与电路的屏幕接口是否一致。",
+  "panel": "Waveshare 7.5inch e-Paper HAT V2 + Driver HAT Rev2.3",
+  "reference": "https://docs.waveshare.net/7.5inch_e-Paper_HAT/",
+  "model": {
+    "mode": "host",
+    "name": "Codex (GPT-6)"
+  },
+  "request_id": "b1a1e3006431280dd7197829b33a7049603dba92d16a54ef10a33586c87e253d",
+  "plan": {
+    "request_id": "b1a1e3006431280dd7197829b33a7049603dba92d16a54ef10a33586c87e253d",
+    "steps": [
+      "wiring",
+      "selects",
+      "power"
+    ],
+    "aliases": {
+      "VCC": "vcc",
+      "GND": "gnd",
+      "DIN": "mosi",
+      "SCLK": "clk",
+      "CS": "cs",
+      "DC": "dc",
+      "RST": "rst",
+      "BUSY": "busy",
+      "PWR": "pwr"
+    },
+    "cs_count": 1,
+    "power": "shared"
+  },
+  "build": {
+    "status": "compiled",
+    "compiler": "ESPHome",
+    "version": "2026.12.3",
+    "source_sha256": "dc2dc4a89deca1661b683a824ee513b99cecba265b1352e1ad3218be3a1fde67",
+    "firmware_sha256": "3462b808356dfcab9e9d68420c51174310f3ef5cf8b4060ecef423594c6919c9",
+    "firmware_bytes": 287232,
+    "board_tested": false
+  },
+  "netlist": {
+    "refs": 59,
+    "pins": 231,
+    "connected": 198,
+    "nets": 44,
+    "differences": [],
+    "connector": {
+      "1": {
+        "net": "EPD_3V3",
+        "gpio": null,
+        "mcu_pin": null
+      },
+      "2": {
+        "net": "GND",
+        "gpio": null,
+        "mcu_pin": null
+      },
+      "3": {
+        "net": "EPD_MOSI",
+        "gpio": 9,
+        "mcu_pin": "17"
+      },
+      "4": {
+        "net": "EPD_CLK",
+        "gpio": 7,
+        "mcu_pin": "7"
+      },
+      "5": {
+        "net": "EPD_CS_N",
+        "gpio": 10,
+        "mcu_pin": "18"
+      },
+      "6": {
+        "net": "EPD_DC",
+        "gpio": 11,
+        "mcu_pin": "19"
+      },
+      "7": {
+        "net": "EPD_RST_N",
+        "gpio": 12,
+        "mcu_pin": "20"
+      },
+      "8": {
+        "net": "EPD_BUSY_N",
+        "gpio": 13,
+        "mcu_pin": "21"
+      },
+      "9": {
+        "net": "EPD_3V3",
+        "gpio": null,
+        "mcu_pin": null
+      },
+      "10": {
+        "net": "",
+        "gpio": null,
+        "mcu_pin": null
+      },
+      "11": {
+        "net": "",
+        "gpio": null,
+        "mcu_pin": null
+      }
+    },
+    "gpio_nets": {
+      "4": "WAKE_N",
+      "5": "TEST_IO5",
+      "6": "TEST_IO6",
+      "7": "EPD_CLK",
+      "15": "",
+      "16": "",
+      "17": "",
+      "18": "",
+      "8": "",
+      "19": "USB_DM",
+      "20": "USB_DP",
+      "3": "",
+      "46": "",
+      "9": "EPD_MOSI",
+      "10": "EPD_CS_N",
+      "11": "EPD_DC",
+      "12": "EPD_RST_N",
+      "13": "EPD_BUSY_N",
+      "14": "EPD_EN",
+      "21": "",
+      "47": "",
+      "48": "",
+      "45": "",
+      "0": "BOOT_N",
+      "35": "",
+      "36": "",
+      "37": "",
+      "38": "",
+      "39": "",
+      "40": "",
+      "41": "",
+      "42": "",
+      "2": "BAT_EN",
+      "1": "BAT_ADC"
+    }
+  },
+  "checks": {
+    "schematic_drc": 0,
+    "pcb_state": "passed",
+    "pcb_errors": 0,
+    "ratlines": 0,
+    "bom_rows": 39,
+    "bom_parts": 55,
+    "plot_files": 18,
+    "plot_extensions": [
+      ".DRL",
+      ".G1",
+      ".G2",
+      ".GBL",
+      ".GBO",
+      ".GBS",
+      ".GCL",
+      ".GDD",
+      ".GDL",
+      ".GKO",
+      ".GTL",
+      ".GTO",
+      ".GTP",
+      ".GTS",
+      ".JSON",
+      ".TXT"
+    ],
+    "copper_layers": [
+      ".GTL",
+      ".GBL",
+      ".G1",
+      ".G2"
+    ],
+    "plot_names": [
+      "Drill_NPTH_Through.DRL",
+      "Drill_PTH_Through.DRL",
+      "Drill_PTH_Through_Via.DRL",
+      "FlyingProbeTesting.json",
+      "Gerber_BoardOutlineLayer.GKO",
+      "Gerber_BottomLayer.GBL",
+      "Gerber_BottomSilkscreenLayer.GBO",
+      "Gerber_BottomSolderMaskLayer.GBS",
+      "Gerber_CustomLayer1.GCL",
+      "Gerber_DocumentLayer.GDL",
+      "Gerber_DrillDrawingLayer.GDD",
+      "Gerber_InnerLayer1.G1",
+      "Gerber_InnerLayer2.G2",
+      "Gerber_TopLayer.GTL",
+      "Gerber_TopPasteMaskLayer.GTP",
+      "Gerber_TopSilkscreenLayer.GTO",
+      "Gerber_TopSolderMaskLayer.GTS",
+      "PCB下单必读.txt"
+    ],
+    "crc_ok": true,
+    "bridge_version": "4.1.148.7025a4ca",
+    "mode": "OFFLINE",
+    "session_closed": true,
+    "source_sha256": {
+      "pcb/PCB1.epcb2": "5ebd91b1a3a6312b0dfe25695243bd4f53e0bf6f7fe9227f190626f016d3fedb",
+      "sch/MorningNews/MorningNews.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sch/MorningNews/MorningNews.ecfg": "1ac5b9d4d57a2596bffd788466796b49e9a592c272106397948d150ba7b3eb56",
+      "sch/MorningNews/04 MCU and EPD.esch2": "b3fa7142db87d8669b542c2c8969f2636de643726158dcb75b811b36165b1a53",
+      "sch/MorningNews/03 Power.esch2": "8fd5f0f7399523f82abef8ccf6c8fd29860569ba8eff193efad2b883d81f5751",
+      "sch/MorningNews/02 Battery.esch2": "eae8bc0584c13c97ac86808fab7df79c79f9db8180ddb9707f39663a5faebc65",
+      "sch/MorningNews/01 Type-C.esch2": "db2efff317fc18b530b2c377dc92d425469a1098383fc2a304257af9d29e9d70",
+      "MorningNews-R3.eprj3": "ef8ad3eb19841de7ef7d85bac334ba129b7e86382fbcdd6d3c86216feebc52bb"
+    }
+  },
+  "sha256": {
+    "panel": "b281e85cde7373a2db55a0daaa4027808676c5707233ca5baa010c1b2f7e0edb",
+    "harness": "0a55ca140c85dbbe5e99497ce729d1f667ead5422f266a3c0670ea0d20c22c3e",
+    "firmware": "dc2dc4a89deca1661b683a824ee513b99cecba265b1352e1ad3218be3a1fde67",
+    "schematic.net": "f1fcb779a2e32422a52c79a6a324b612cb26f7a4a02c17ef91355f4acbe16375",
+    "pcb.net": "3de2050cefa7e491c72bfb8fb02b5773ad520fb6723ba2674274af6dc997e696",
+    "checks.json": "cf9ba244f511d127ceca80d0f9ea41192da1d229b16aae72dcbd0e86ba984778"
+  },
+  "export": {
+    "status": "已导出供复核",
+    "sha256": {
+      "bom.csv": "ceb240d0748f8bf061f3b11715a9c8348e291c06263d44e0ddd65b6439e4f12b",
+      "plots.zip": "a1bba4ffa0775b9368dceb753c50b89f18b3846cdf115f54d61c3380b917704c"
+    }
+  },
+  "exit": 0,
+  "verdict": "MATCH",
+  "trace": [
+    {
+      "signal": "clk",
+      "path": "U1.7 → EPD_CLK → J3.4",
+      "board_gpio": 7,
+      "firmware_gpio": 7,
+      "line": 18
+    },
+    {
+      "signal": "mosi",
+      "path": "U1.17 → EPD_MOSI → J3.3",
+      "board_gpio": 9,
+      "firmware_gpio": 9,
+      "line": 19
+    },
+    {
+      "signal": "cs",
+      "path": "U1.18 → EPD_CS_N → J3.5",
+      "board_gpio": 10,
+      "firmware_gpio": 10,
+      "line": 25
+    },
+    {
+      "signal": "dc",
+      "path": "U1.19 → EPD_DC → J3.6",
+      "board_gpio": 11,
+      "firmware_gpio": 11,
+      "line": 26
+    },
+    {
+      "signal": "rst",
+      "path": "U1.20 → EPD_RST_N → J3.7",
+      "board_gpio": 12,
+      "firmware_gpio": 12,
+      "line": 27
+    },
+    {
+      "signal": "busy",
+      "path": "U1.21 → EPD_BUSY_N → J3.8",
+      "board_gpio": 13,
+      "firmware_gpio": 13,
+      "line": 29
+    }
+  ],
+  "findings": [],
+  "protected_gpio_nets": {
+    "19": "USB_DM",
+    "20": "USB_DP",
+    "4": "WAKE_N",
+    "0": "BOOT_N"
+  },
+  "selects": {
+    "required": 1,
+    "available": 1
+  },
+  "steps": [
+    "wiring",
+    "selects",
+    "power"
+  ],
+  "delta": {
+    "resolved": [
+      "GPIO_MISMATCH @ U1.18 → EPD_CS_N → J3.5"
+    ],
+    "remaining": [],
+    "new": [],
+    "changed_inputs": [
+      "checks.json",
+      "firmware",
+      "pcb.net",
+      "schematic.net"
+    ]
+  }
+}

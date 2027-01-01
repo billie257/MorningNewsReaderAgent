@@ -1,0 +1,245 @@
+{
+  "schema": 1,
+  "version": "0.1.0",
+  "python": "3.13.12",
+  "timestamp": "2027-01-01T10:47:20.159869+00:00",
+  "command": [
+    "python",
+    "-m",
+    "newsagent",
+    "review",
+    "--case",
+    "D",
+    "--plan",
+    "runs/d-plan.json",
+    "--model",
+    "Codex (GPT-6)",
+    "--out",
+    "runs/case-d"
+  ],
+  "case": "D",
+  "source": "离线快照 · 2026-12-31",
+  "sheet": "04 MCU and EPD",
+  "firmware": "morning.yaml",
+  "task": "换成这款彩色模块，保留既有接口、线束、USB 和按键。能否直接连接，修改建议是什么？",
+  "panel": "Waveshare 7.5inch e-Paper HAT (H) 候选",
+  "reference": "https://docs.waveshare.net/7.5inch_e-Paper_HAT_H/User-Guide-ESP32/",
+  "model": {
+    "mode": "host",
+    "name": "Codex (GPT-6)"
+  },
+  "request_id": "e348ec0c09473149f2b8cdc982b99247a7405943b1b6c0667b7777da9a72e074",
+  "plan": {
+    "request_id": "e348ec0c09473149f2b8cdc982b99247a7405943b1b6c0667b7777da9a72e074",
+    "steps": [
+      "power",
+      "wiring",
+      "selects"
+    ],
+    "aliases": {
+      "VCC": "vcc",
+      "GND": "gnd",
+      "DIN": "mosi",
+      "SCLK": "clk",
+      "CS": "cs",
+      "DC": "dc",
+      "RST": "rst",
+      "BUSY": "busy",
+      "PWR": "pwr"
+    },
+    "cs_count": 1,
+    "power": "unknown"
+  },
+  "build": {
+    "status": "未执行"
+  },
+  "netlist": {
+    "refs": 59,
+    "pins": 231,
+    "connected": 198,
+    "nets": 44,
+    "differences": [],
+    "connector": {
+      "1": {
+        "net": "EPD_3V3",
+        "gpio": null,
+        "mcu_pin": null
+      },
+      "2": {
+        "net": "GND",
+        "gpio": null,
+        "mcu_pin": null
+      },
+      "3": {
+        "net": "EPD_MOSI",
+        "gpio": 9,
+        "mcu_pin": "17"
+      },
+      "4": {
+        "net": "EPD_CLK",
+        "gpio": 7,
+        "mcu_pin": "7"
+      },
+      "5": {
+        "net": "EPD_CS_N",
+        "gpio": 10,
+        "mcu_pin": "18"
+      },
+      "6": {
+        "net": "EPD_DC",
+        "gpio": 11,
+        "mcu_pin": "19"
+      },
+      "7": {
+        "net": "EPD_RST_N",
+        "gpio": 12,
+        "mcu_pin": "20"
+      },
+      "8": {
+        "net": "EPD_BUSY_N",
+        "gpio": 13,
+        "mcu_pin": "21"
+      },
+      "9": {
+        "net": "EPD_3V3",
+        "gpio": null,
+        "mcu_pin": null
+      },
+      "10": {
+        "net": "",
+        "gpio": null,
+        "mcu_pin": null
+      },
+      "11": {
+        "net": "",
+        "gpio": null,
+        "mcu_pin": null
+      }
+    },
+    "gpio_nets": {
+      "4": "WAKE_N",
+      "5": "TEST_IO5",
+      "6": "TEST_IO6",
+      "7": "EPD_CLK",
+      "15": "",
+      "16": "",
+      "17": "",
+      "18": "",
+      "8": "",
+      "19": "USB_DM",
+      "20": "USB_DP",
+      "3": "",
+      "46": "",
+      "9": "EPD_MOSI",
+      "10": "EPD_CS_N",
+      "11": "EPD_DC",
+      "12": "EPD_RST_N",
+      "13": "EPD_BUSY_N",
+      "14": "EPD_EN",
+      "21": "",
+      "47": "",
+      "48": "",
+      "45": "",
+      "0": "BOOT_N",
+      "35": "",
+      "36": "",
+      "37": "",
+      "38": "",
+      "39": "",
+      "40": "",
+      "41": "",
+      "42": "",
+      "2": "BAT_EN",
+      "1": "BAT_ADC"
+    }
+  },
+  "checks": {
+    "source": "historical_snapshot",
+    "captured_on": "2026-12-31",
+    "schematic_drc": 0,
+    "pcb_state": "passed",
+    "pcb_errors": 0,
+    "ratlines": 0
+  },
+  "sha256": {
+    "panel": "f583023f64b6d7c60d9f242a095aa5f3f33feb2ba8f4206db2790adb26eb0e0e",
+    "harness": "0a55ca140c85dbbe5e99497ce729d1f667ead5422f266a3c0670ea0d20c22c3e",
+    "firmware": "dc2dc4a89deca1661b683a824ee513b99cecba265b1352e1ad3218be3a1fde67",
+    "schematic.net": "64daa80cebd97b7a7d3532c26a6ea834349d0ca074c2c4dac16c0db68016f1ac",
+    "pcb.net": "b4ce2406e8bbc506ee51d5d1b0ccee31376967c1a3063d782917ea71e6acd626",
+    "checks.json": "2252c0533fa51d36fc9a5eeff75ad113c49e6c3ff3e95c5b5e05b98210abe045"
+  },
+  "export": {
+    "status": "未请求"
+  },
+  "exit": 2,
+  "verdict": "REVIEW",
+  "trace": [
+    {
+      "signal": "clk",
+      "path": "U1.7 → EPD_CLK → J3.4",
+      "board_gpio": 7,
+      "firmware_gpio": 7,
+      "line": 18
+    },
+    {
+      "signal": "mosi",
+      "path": "U1.17 → EPD_MOSI → J3.3",
+      "board_gpio": 9,
+      "firmware_gpio": 9,
+      "line": 19
+    },
+    {
+      "signal": "cs",
+      "path": "U1.18 → EPD_CS_N → J3.5",
+      "board_gpio": 10,
+      "firmware_gpio": 10,
+      "line": 25
+    },
+    {
+      "signal": "dc",
+      "path": "U1.19 → EPD_DC → J3.6",
+      "board_gpio": 11,
+      "firmware_gpio": 11,
+      "line": 26
+    },
+    {
+      "signal": "rst",
+      "path": "U1.20 → EPD_RST_N → J3.7",
+      "board_gpio": 12,
+      "firmware_gpio": 12,
+      "line": 27
+    },
+    {
+      "signal": "busy",
+      "path": "U1.21 → EPD_BUSY_N → J3.8",
+      "board_gpio": 13,
+      "firmware_gpio": 13,
+      "line": 29
+    }
+  ],
+  "findings": [
+    {
+      "code": "POWER_UNVERIFIED",
+      "location": "J3.9",
+      "evidence": "PWR 网络 EPD_3V3，未确认驱动板电源时序",
+      "fix": "补充驱动板版次、PWR 与 VCC 上电条件及电平要求。",
+      "level": "review"
+    }
+  ],
+  "protected_gpio_nets": {
+    "19": "USB_DM",
+    "20": "USB_DP",
+    "4": "WAKE_N",
+    "0": "BOOT_N"
+  },
+  "selects": {
+    "required": 1,
+    "available": 1
+  },
+  "steps": [
+    "power",
+    "wiring",
+    "selects"
+  ]
+}
