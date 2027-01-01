@@ -11,14 +11,31 @@ from . import __version__, firmware, native, netlists, planner, report, review
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "examples" / "r3"
-if (Path(__file__).parent / "fixtures").is_dir():
-    BASE = Path(__file__).parent / "fixtures"
+if (Path(__file__).parent / "examples/r3").is_dir():
+    BASE = Path(__file__).parent / "examples/r3"
 EXIT = {"MATCH": 0, "BLOCK": 1, "REVIEW": 2}
 
 
 def parser():
     ap = argparse.ArgumentParser(prog="morning-agent", description="核对电子纸接口、双网表和固件")
     sub = ap.add_subparsers(dest="command", required=True)
+    w = sub.add_parser("wish", help="从自然语言建立 R3 阅读器、改彩屏或降本")
+    w.add_argument("task", help="产品需求或对上一版的修改要求")
+    w.add_argument("--previous", type=Path, help="上次许愿的输出目录")
+    w.add_argument("--quantity", type=int)
+    w.add_argument("--quotes", type=Path)
+    w.add_argument("--live", action="store_true", help="原生读写专用副本并复验")
+    w.add_argument("--compile", action="store_true")
+    w.add_argument("--export", action="store_true")
+    w.add_argument("--describe", action="store_true", help="打印当前宿主的决策输入，不写工程")
+    w.add_argument("--plan", type=Path)
+    w.add_argument("--model")
+    w.add_argument("--out", type=Path)
+    costs = sub.add_parser("cost", help="按同料号报价计算采购成本")
+    costs.add_argument("--library", type=Path, required=True)
+    costs.add_argument("--quotes", type=Path)
+    costs.add_argument("--quantity", type=int, default=1)
+    costs.add_argument("--out", type=Path, required=True)
     prepare = sub.add_parser("prepare", help="把任务和规格交给当前宿主模型")
     run = sub.add_parser("review", help="运行工程审查，默认只读快照，不连接模型")
     for p in (prepare, run):
@@ -155,6 +172,19 @@ def main(argv=None):
     a = parser().parse_args(args)
     started = False
     try:
+        if a.command == "cost":
+            from .cost import optimize
+            result = optimize(a.library, a.quantity, a.out, a.quotes)
+            print(result["status"], a.out / "cost.md")
+            return 0
+        if a.command == "wish":
+            from . import wishes
+            if not a.describe:
+                if not a.out or (a.previous and a.out.resolve().is_relative_to(a.previous.resolve())):
+                    raise ValueError("请使用上版以外的新 --out 目录")
+                a.out.mkdir(parents=True, exist_ok=False)
+                started = True
+            return wishes.run(a)
         if a.command == "prepare":
             print(json.dumps(inputs(a)[-1], ensure_ascii=False, indent=2))
             return 0

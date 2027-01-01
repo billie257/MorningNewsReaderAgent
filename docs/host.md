@@ -1,11 +1,17 @@
-# 让自己的 AI 助手审查电子纸硬件
+# 让自己的 AI 助手设计和审查电子纸硬件
 
 ## WorkBuddy 桌面端
 
-1. 在本机备好 Python 3.11+。下载 [Skill ZIP](https://github.com/billie257/MorningNewsReaderAgent/raw/refs/heads/main/packages/morning-news-reader-agent.zip)。压缩包只有工具、依赖清单和脱敏样例，不含本机环境、密钥或客户端。
+1. 在本机备好 Python 3.11+。下载 [Skill ZIP](https://github.com/billie257/MorningNewsReaderAgent/raw/refs/heads/main/packages/morning-news-reader-agent.zip)。压缩包包括工具、依赖清单、R3 参考工程、R4 离线重放所需 PCB 和审查样例，不含密钥或客户端。如果安装过 0.1，请确认加载的是含 `wish` 子命令的新版本。
 2. 在“专家·技能·连接器”打开“技能”，选择“添加技能 → 上传技能”，选中 ZIP，在已安装列表中确认。菜单以[腾讯官方指引](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)和客户端实际版本为准。若客户端无法导入，可解压至本地工作目录，在能运行 Python 的助手里指定读取其中的 SKILL.md。
 3. 使用“这台电脑”环境启动新会话，选择该技能及自己要用的模型。首次运行允许在项目虚拟环境安装 `requirements.txt` 中的 PyYAML。主机需要有执行本地命令和写结果目录的能力。手机会话不会自动获得电脑的嘉立创 CLI。
-4. 发送下面任一段话。试跑建议从 C 开始。运行前检查 Skill 内容，公开案例不需要提供密钥。
+4. 按[三次许愿](wishes.md)逐条发需求，在同一个会话保留上一次成功输出的目录。每次等待新报告再发下一条。若只想试用原先的审查功能，再看下方 A 至 D 案例。公开样例无需向脚本提供模型密钥。
+
+开始三次许愿前可以先发送这段设置。
+
+> 使用 morning-news-reader-agent 和你当前的模型，等我逐条许愿。每次先取得 --describe，根据实际需求写计划。前两次使用本机嘉立创 EDA 原生模式，在新目录完整构建、编译并导出复核资料。后一次用 --previous 接续上一次成功的目录，第三次只做采购优化。请给我工程和报告路径以及每次验证结论。原生操作失败请列明原因，别切换成离线回放。
+
+若只想在没有嘉立创客户端的电脑上了解结果，把“使用本机嘉立创 EDA 原生模式，在新目录完整构建、编译并导出复核资料”改成“仅在新目录离线复现”。
 
 > 用 morning-news-reader-agent 评估案例 C。保留原接口、线束、USB 和按键，能否直接换到目标彩屏？按 Skill 的流程自行读规格，先形成计划，再用离线快照检查。引用具体网络、针号和证据，区分厂家要求与示例接法。保存计划、工具报告和你的诊断。只用当前宿主模型。
 

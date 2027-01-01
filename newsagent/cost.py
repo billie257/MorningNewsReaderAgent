@@ -10,7 +10,7 @@ import re
 
 
 _LOCAL = Path(__file__).resolve().parent
-DEFAULT_QUOTES = _LOCAL / "fixtures/cost/quotes.json"
+DEFAULT_QUOTES = _LOCAL / "examples/wishes/cost/quotes.json"
 if not DEFAULT_QUOTES.is_file():
     DEFAULT_QUOTES = _LOCAL.parent / "examples/wishes/cost/quotes.json"
 

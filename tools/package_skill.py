@@ -9,7 +9,16 @@ FILES = [
     "SKILL.md", "LICENSE", "requirements.txt",
     *("newsagent/" + name + ".py" for name in (
         "__init__", "__main__", "cli", "firmware", "model_api", "native", "netlists",
-        "planner", "report", "review")),
+        "planner", "report", "review", "reader", "display", "wishes", "locks", "cost", "rf")),
+    "newsagent/route.js", "examples/wishes/cost/quotes.json",
+    "examples/wishes/display/hat-h.json", "examples/wishes/display/continuity.csv",
+    "designs/R3/kit.json", "designs/R3/review/library.csv",
+    "designs/R4/Reader-Color/pcb/PCB1.epcb2",
+    *("designs/R3/MorningNews-R3/" + name for name in (
+        "MorningNews-R3.eprj3", "pcb/PCB1.epcb2", "sch/MorningNews/MorningNews.ecfg",
+        "sch/MorningNews/MorningNews.evar", "sch/MorningNews/01 Type-C.esch2",
+        "sch/MorningNews/02 Battery.esch2", "sch/MorningNews/03 Power.esch2",
+        "sch/MorningNews/04 MCU and EPD.esch2")),
     *("examples/r3/" + name for name in (
         "cases.json", "harness.json", "firmware/morning.yaml", "firmware/cs8.yaml",
         "panels/mono.json", "panels/color.json", "panels/unspecified.json",

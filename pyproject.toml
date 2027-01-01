@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "morning-news-reader-agent"
-version = "0.1.0"
-description = "Review SPI e-paper wiring, EDA netlists and ESPHome GPIO assignments"
+version = "0.2.0"
+description = "Build, revise, verify and price an ESP32-S3 electronic paper reader in JLCEDA Pro"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {file = "LICENSE"}
@@ -15,10 +15,13 @@ dependencies = ["PyYAML>=6,<7"]
 morning-agent = "newsagent.cli:main"
 
 [tool.setuptools]
-packages = ["newsagent", "newsagent.fixtures"]
+packages = ["newsagent", "newsagent.examples", "newsagent.designs"]
 
 [tool.setuptools.package-dir]
-"newsagent.fixtures" = "examples/r3"
+"newsagent.examples" = "examples"
+"newsagent.designs" = "designs"
 
 [tool.setuptools.package-data]
-"newsagent.fixtures" = ["*.json", "firmware/*.yaml", "panels/*.json", "snapshot/*.json", "snapshot/*.net"]
+"newsagent" = ["route.js"]
+"newsagent.examples" = ["r3/*.json", "r3/firmware/*.yaml", "r3/panels/*.json", "r3/snapshot/*.json", "r3/snapshot/*.net", "wishes/cost/quotes.json", "wishes/display/*"]
+"newsagent.designs" = ["R3/kit.json", "R3/review/library.csv", "R3/MorningNews-R3/*.eprj3", "R3/MorningNews-R3/pcb/*.epcb2", "R3/MorningNews-R3/sch/MorningNews/*", "R4/Reader-Color/pcb/*.epcb2"]
