@@ -1,0 +1,262 @@
+{
+  "method": "基于保存的原理图导线，长度为图纸坐标单位。交叉统计异网正交线段内部的不同相交点，不含线端、连接点或引脚。PCB 逐项比较相同图元 ID 的内容。",
+  "R2": {
+    "pages": [
+      {
+        "sheet": "01 Type-C.esch2",
+        "wireLength": 8520,
+        "groundLength": 1915,
+        "crossingCount": 14,
+        "crossingXY": [
+          [
+            315,
+            600
+          ],
+          [
+            365,
+            570
+          ],
+          [
+            365,
+            600
+          ],
+          [
+            365,
+            610
+          ],
+          [
+            365,
+            630
+          ],
+          [
+            435,
+            580
+          ],
+          [
+            435,
+            600
+          ],
+          [
+            435,
+            610
+          ],
+          [
+            500,
+            570
+          ],
+          [
+            500,
+            580
+          ],
+          [
+            680,
+            570
+          ],
+          [
+            680,
+            580
+          ],
+          [
+            825,
+            380
+          ],
+          [
+            1110,
+            360
+          ]
+        ],
+        "frames": 1
+      },
+      {
+        "sheet": "02 Battery.esch2",
+        "wireLength": 5960,
+        "groundLength": 830,
+        "crossingCount": 2,
+        "crossingXY": [
+          [
+            835,
+            515
+          ],
+          [
+            835,
+            535
+          ]
+        ],
+        "frames": 1
+      },
+      {
+        "sheet": "03 Power.esch2",
+        "wireLength": 8220,
+        "groundLength": 1500,
+        "crossingCount": 0,
+        "crossingXY": [],
+        "frames": 3
+      },
+      {
+        "sheet": "04 MCU and EPD.esch2",
+        "wireLength": 14175,
+        "groundLength": 1250,
+        "crossingCount": 16,
+        "crossingXY": [
+          [
+            635,
+            560
+          ],
+          [
+            635,
+            570
+          ],
+          [
+            755,
+            375
+          ],
+          [
+            755,
+            435
+          ],
+          [
+            800,
+            315
+          ],
+          [
+            800,
+            375
+          ],
+          [
+            800,
+            435
+          ],
+          [
+            845,
+            255
+          ],
+          [
+            845,
+            315
+          ],
+          [
+            845,
+            375
+          ],
+          [
+            845,
+            435
+          ],
+          [
+            895,
+            195
+          ],
+          [
+            895,
+            255
+          ],
+          [
+            895,
+            315
+          ],
+          [
+            895,
+            375
+          ],
+          [
+            895,
+            435
+          ]
+        ],
+        "frames": 1
+      }
+    ],
+    "signalCrossings": 32,
+    "wireLength": 36875,
+    "gndLength": 5495
+  },
+  "R3": {
+    "pages": [
+      {
+        "sheet": "01 Type-C.esch2",
+        "wireLength": 7725,
+        "groundLength": 1155,
+        "crossingCount": 8,
+        "crossingXY": [
+          [
+            280,
+            750
+          ],
+          [
+            410,
+            730
+          ],
+          [
+            410,
+            750
+          ],
+          [
+            410,
+            760
+          ],
+          [
+            485,
+            720
+          ],
+          [
+            485,
+            730
+          ],
+          [
+            615,
+            720
+          ],
+          [
+            615,
+            730
+          ]
+        ],
+        "frames": 4
+      },
+      {
+        "sheet": "02 Battery.esch2",
+        "wireLength": 5415,
+        "groundLength": 455,
+        "crossingCount": 2,
+        "crossingXY": [
+          [
+            935,
+            530
+          ],
+          [
+            935,
+            550
+          ]
+        ],
+        "frames": 5
+      },
+      {
+        "sheet": "03 Power.esch2",
+        "wireLength": 7100,
+        "groundLength": 990,
+        "crossingCount": 0,
+        "crossingXY": [],
+        "frames": 5
+      },
+      {
+        "sheet": "04 MCU and EPD.esch2",
+        "wireLength": 10055,
+        "groundLength": 745,
+        "crossingCount": 0,
+        "crossingXY": [],
+        "frames": 3
+      }
+    ],
+    "signalCrossings": 10,
+    "wireLength": 30295,
+    "gndLength": 3345
+  },
+  "pcbUnchanged": {
+    "PAD_NET": 239,
+    "COMPONENT": 59,
+    "LINE": 502,
+    "VIA": 89,
+    "PAD": 4
+  },
+  "netsUnchanged": 231
+}
