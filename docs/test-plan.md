@@ -1,6 +1,15 @@
 # 验收案例设计
 
-**阶段**　这是立项期的测试设计，尚无 Agent 可执行程序。本页约定输入、操作和预期，供立项后实现。待有真实入口后，再将验证过的安装步骤和逐例运行命令写入 README。[CLI 预检](preflight.md) 不计入案例通过数。
+**阶段**　以下保留立项时确定的预期和判错边界。当前版本已实现 A–D 的命令行入口。E、F 目前用离线故障注入覆盖，尚未通过客户端制作故障板。[安装与逐例命令](../README.md) · [模型及真实工程操作](host.md) · [实测记录](../evidence/v0.1/)
+
+| 复现动作 | 输入与预期 |
+| --- | --- |
+| `python -m newsagent review --case A --out runs/a1` | 线束和配置一致，MATCH。默认只读历史快照，原生编译需另加参数 |
+| `python -m newsagent review --case B --out runs/b1` | 仅将 CS 改为 GPIO8，BLOCK，GPIO_MISMATCH |
+| `python -m newsagent review --case A --previous runs/b1/report.json --out runs/a2` | 恢复后 resolved 含 GPIO_MISMATCH，remaining 为空 |
+| `python -m newsagent review --case C --out runs/c1` | 屏幕换为 E 款，BLOCK，MISSING_CS |
+| `python -m newsagent review --case D --out runs/d1` | 屏幕换为 H 款，REVIEW，POWER_UNVERIFIED |
+| `python -m unittest tests.test_cli -v` | E 和 F 分别在临时目录引入单侧网络差异、飞线计数，拦截并验证恢复。不会改工程 |
 
 ## 先写预期，再做一个能跑通的闭环
 
@@ -23,7 +32,7 @@
 
 ### B　能编译，但片选脚配错
 
-**唯一改动**　在样例固件副本中将屏幕 CS 从 GPIO10 改为未分配给该信号的 GPIO8。保持电路板和线束不动。正式测试先核实目标主控和工具链允许这个配置。
+**唯一改动**　在样例固件副本中将屏幕 CS 从 GPIO10 改为未分配给该信号的 GPIO8。保持电路板和线束不动。本机已实测两份配置都能编译。
 
 **预期**　若固件编译通过，仍须指出配置选了 GPIO8，硬件实际为 U1.18 / GPIO10 → EPD_CS_N → J3.5。给出配置文件位置，建议恢复 GPIO10。原理图与 PCB 之间仍一致，不能把它记成板级短路。阻止发布制造文件。
 
